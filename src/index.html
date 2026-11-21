@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ee">
+  <meta name="description" content="Explore a TEC CAAL building in an interactive 3D miniature with outlined toon shading.">
+  <link rel="icon" href="data:,">
+  <title>TEC CAAL</title>
+  <style>
+    :root{color-scheme:light;font:14px/1.4 system-ui,sans-serif;color:#35443c;background:#f5f4ee}
+    *{box-sizing:border-box}body{margin:0;overflow:hidden}
+    main:fullscreen{background:#f5f4ee}main:fullscreen footer{display:none}main{position:relative;width:100%;height:100vh;height:100dvh}
+    canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+    canvas:focus-visible{outline:2px solid #315657;outline-offset:-5px}
+    header{position:absolute;top:max(27px,env(safe-area-inset-top));left:32px;pointer-events:none}
+    h1{font-size:16px;font-weight:550;letter-spacing:-.025em;margin:0}
+    footer{position:absolute;bottom:max(23px,env(safe-area-inset-bottom));left:0;right:0;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 16px}
+    footer p{color:#5d675d;font-size:12px;margin:0}
+    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}button{font:inherit;font-size:12px;background:#fdfcf8;border:1px solid #c9cdc0;border-radius:5px;color:#35443c;padding:9px 13px;min-height:40px;cursor:pointer;touch-action:manipulation}
+    button:focus-visible{outline:2px solid #315657;outline-offset:3px}
+    @media(hover:hover){button:hover{background:#e9ecdf;border-color:#8d9a85}}
+    #loading{position:absolute;inset:0;display:grid;place-content:center;padding:25px;text-align:center;background:#f5f4ee}#loading[hidden]{display:none}
+    @media(max-width:600px){header{top:23px;left:21px}footer{flex-direction:column;gap:11px;bottom:max(18px,env(safe-area-inset-bottom))}h1{font-size:15px}}
+  </style>
+</head>
+<body>
+  <main>
+    <canvas aria-label="Outlined 3D miniature of the TEC CAAL building. Drag to orbit, scroll or pinch to zoom. Focus the canvas and use arrow keys to orbit; R resets the view." tabindex="0"></canvas>
+    <header><h1>TEC CAAL</h1></header>
+    <footer><p>Drag to orbit · Scroll or pinch to zoom</p><nav aria-label="Scene controls"><button id="auto-orbit" type="button" aria-pressed="false">Auto orbit</button><button id="pause" type="button" aria-pressed="false">Pause motion</button><button id="reset" type="button">Reset view</button><button id="fullscreen" type="button" aria-pressed="false">Fullscreen</button></nav></footer>
+    <div id="loading" role="status">Building the miniature…</div>
+  </main>
+  <!-- APP -->
+</body>
+</html>
