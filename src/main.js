@@ -90,7 +90,6 @@ try {
     if(autoOrbit){playing=true;frozen=false;syncPause();}
   });
   orbit.controls.addEventListener('start',()=>setAutoOrbit(false));
-  canvas.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')||e.key.toLowerCase()==='r')setAutoOrbit(false);});
   document.querySelector('#reset').addEventListener('click',()=>{setAutoOrbit(false);orbit.reset();});
   const menuButton=document.querySelector('#menu-toggle');
   const settings=document.querySelector('#settings');

@@ -267,8 +267,7 @@ try {
     await page.evaluate(()=>window.__diorama.freeze(4));
     const motion=await page.screenshot();assert(!motionStart.equals(motion),'Visible service-side fan motion changes frame');
     await page.evaluate(()=>{window.__diorama.freeze(0);window.__diorama.orbit.reset();});
-    await page.locator('canvas').focus();await page.keyboard.press('ArrowLeft');
-    assert.notDeepEqual(await page.evaluate(()=>window.__diorama.camera.position.toArray()),metrics.camera,'Keyboard orbit');
+    await page.evaluate(()=>{const d=window.__diorama,p=d.camera.position.clone().sub(d.orbit.controls.target);p.applyAxisAngle(new d.THREE.Vector3(0,1,0),.2);d.view(p.add(d.orbit.controls.target).toArray(),d.orbit.controls.target.toArray());});
     assert.equal(await page.locator('header,footer').count(),0,'Scene has no title or instruction text');
     assert.equal(await page.locator('#settings').isVisible(),false,'Settings start closed');
     await page.getByRole('button',{name:'Open settings'}).focus();await page.keyboard.press('Enter');
@@ -337,9 +336,7 @@ try {
     await page.getByRole('button',{name:'Reset view'}).click();
     assert.equal(await autoButton.getAttribute('aria-pressed'),'false','Reset stops auto orbit');
     assert.deepEqual(await page.evaluate(()=>window.__diorama.camera.position.toArray()),metrics.camera,'Reset restores hero after orbit');
-    await autoButton.click();await page.getByRole('button',{name:'Close settings'}).click();await page.locator('canvas').focus();await page.keyboard.press('ArrowRight');
-    assert.equal(await autoButton.getAttribute('aria-pressed'),'false','Keyboard takes over auto orbit');
-    await page.getByRole('button',{name:'Open settings'}).click();await autoButton.click();await page.getByRole('button',{name:'Close settings'}).click();await page.locator('canvas').dispatchEvent('pointerdown',{pointerId:1,pointerType:'mouse',button:0,clientX:150,clientY:200});
+    await autoButton.click();await page.getByRole('button',{name:'Close settings'}).click();await page.locator('canvas').dispatchEvent('pointerdown',{pointerId:1,pointerType:'mouse',button:0,clientX:150,clientY:200});
     assert.equal(await autoButton.getAttribute('aria-pressed'),'false','Pointer takes over auto orbit');
     await page.locator('canvas').dispatchEvent('pointerup',{pointerId:1,pointerType:'mouse',button:0,clientX:150,clientY:200});
     assert.deepEqual(errors,[],'No console/page errors');assert(requests.every(u=>u.startsWith('file:')||u.startsWith('data:')),'Standalone has no network dependencies');
@@ -348,7 +345,7 @@ try {
     await page.close();
   }
   const reduced=await browser.newPage({reducedMotion:'reduce'});await reduced.goto(pathToFileURL(resolve('dist/tec-caal.html')).href);await reduced.waitForFunction(()=>window.__dioramaReady);assert.equal(await reduced.evaluate(()=>window.__diorama.playing),false);assert.equal(await reduced.evaluate(()=>window.__diorama.autoOrbit),false);await reduced.close();
-  report.checks=['small roof overhang at both front walls with connected wall infill, stepped rear plan and long wall before door, equal side piers','left front at least 4.1 wide and two unobstructed glass entrance leaves','filled right stairwell connection across width and height','rear upper bay above clear doorway and separate projecting lower pier','left pillar meets roof, removed projecting connector + restored-connector rejection, aligned left lights and flush door wall','glazed side door is first actual raycast hit','left window inventory and five shallow shade panels + sloped-shade rejection','continuous roof extends to marked front edge + shortened-roof rejection','two outward-tilted awning windows + closed-window rejection','measured TEC/divider/subtitle gaps + overlap rejection','stepped front from actual mesh bounds + flattened-front rejection','recessed entrance raycast + blocking-wall rejection','plain base without trees or road; rear concrete balcony with metal railings','front sign/tower, left service, right windows, rear volumes + wrong-facade injection','assembly coverage + missing-tower injection','finite geometry','desktop/phone fit + overflow','exact deterministic freeze','visible fan motion','keyboard orbit + reset + fullscreen toggle','pause/play and opt-in auto orbit with manual takeover and reset','offline standalone without remote dependencies','reduced motion starts paused'];
+  report.checks=['small roof overhang at both front walls with connected wall infill, stepped rear plan and long wall before door, equal side piers','left front at least 4.1 wide and two unobstructed glass entrance leaves','filled right stairwell connection across width and height','rear upper bay above clear doorway and separate projecting lower pier','left pillar meets roof, removed projecting connector + restored-connector rejection, aligned left lights and flush door wall','glazed side door is first actual raycast hit','left window inventory and five shallow shade panels + sloped-shade rejection','continuous roof extends to marked front edge + shortened-roof rejection','two outward-tilted awning windows + closed-window rejection','measured TEC/divider/subtitle gaps + overlap rejection','stepped front from actual mesh bounds + flattened-front rejection','recessed entrance raycast + blocking-wall rejection','plain base without trees or road; rear concrete balcony with metal railings','front sign/tower, left service, right windows, rear volumes + wrong-facade injection','assembly coverage + missing-tower injection','finite geometry','desktop/phone fit + overflow','exact deterministic freeze','visible fan motion','keyboard-accessible menu + reset + fullscreen toggle','pause/play and opt-in auto orbit with manual takeover and reset','offline standalone without remote dependencies','reduced motion starts paused'];
   report.status='PASS';
   await writeFile('qa/report.json',JSON.stringify(report,null,2)+'\n');
 } finally {await browser.close();}

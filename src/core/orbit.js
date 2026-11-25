@@ -63,21 +63,7 @@ export function createDioramaOrbit(camera, canvas, {
     controls.target.copy(heroTarget); camera.updateProjectionMatrix(); controls.update();
     onChange();
   }
-  function key(e) {
-    if (e.target !== canvas) return;
-    if (e.key.toLowerCase() === 'r') { e.preventDefault(); reset(); return; }
-    const delta = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.12], ArrowDown: [0, 0.12] }[e.key];
-    if (!delta) return;
-    e.preventDefault();
-    const offset = camera.position.clone().sub(controls.target);
-    const r = offset.length(), theta = Math.atan2(offset.x, offset.z) + delta[0];
-    const phi = Math.max(minPolarAngle, Math.min(maxPolarAngle, Math.acos(offset.y / r) + delta[1]));
-    offset.set(r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.cos(theta));
-    camera.position.copy(controls.target).add(offset); controls.update(); onChange();
-  }
-  const oldTabIndex = canvas.getAttribute('tabindex');
-  if (oldTabIndex === null) canvas.tabIndex = 0;
-  const listeners = [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', cancel], ['keydown', key]];
+  const listeners = [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', cancel]];
   // Capture movement before OrbitControls or app bubbling handlers consume it.
   for (const [name, fn] of listeners) canvas.addEventListener(name, fn, true);
   controls.addEventListener('change', onChange);
@@ -85,7 +71,6 @@ export function createDioramaOrbit(camera, canvas, {
     dispose() {
       for (const [name, fn] of listeners) canvas.removeEventListener(name, fn, true);
       controls.removeEventListener('change', onChange); controls.dispose(); pointers.clear();
-      if (oldTabIndex === null) canvas.removeAttribute('tabindex');
     },
   };
 }
