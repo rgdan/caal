@@ -21,7 +21,7 @@ interacting with the scene puts you back in control.
 
 | Control | Action |
 | :--- | :--- |
-| Drag / arrow keys | Orbit the building |
+| Drag | Orbit the building |
 | Scroll / pinch | Zoom |
 | **Menu** | Open the compact scene controls |
 | **Auto orbit** | Start a slow orbit; select **Stop orbit** to stop |
@@ -29,9 +29,9 @@ interacting with the scene puts you back in control.
 | **Night** | Light the wall fixtures and softly illuminate windows and glass doors |
 | **Background** | Choose a scene color; day and night keep separate choices |
 | **Fullscreen** | Hide controls and expand the viewer; press **Esc** or use the browser’s fullscreen control to leave |
-| **Reset view** / **R** | Stop the tour and return to the opening view |
+| **Reset view** | Stop the tour and return to the opening view |
 
-Arrow keys and **R** work while the canvas is focused. Auto orbit starts off.
+Auto orbit starts off.
 Reduced-motion preferences also pause the fans on load.
 
 ## Run locally
@@ -48,7 +48,7 @@ Open **[localhost:4180](http://127.0.0.1:4180/)** in a browser with WebGL 2 supp
 Rebuild and refresh after editing the source. All generated files live in `dist/`;
 `src/index.html` is the only HTML source template.
 
-### Take it offline
+### Standalone viewer
 
 The build also creates **`dist/tec-caal.html`**: a single, self-contained file
 that you can open directly or share. No server, external models, textures, or

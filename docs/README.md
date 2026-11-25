@@ -33,7 +33,7 @@ On a Linux machine missing browser libraries, use
 can be selected with `CHROME_PATH=/absolute/path/to/chrome npm test`.
 
 The suite checks desktop and phone framing, geometry and facade relationships,
-door clearance, the balcony, keyboard controls, pause/reset, fullscreen, auto orbit, manual
+door clearance, the balcony, keyboard-accessible menu controls, pause/reset, fullscreen, auto orbit, manual
 takeover, reduced motion, deterministic captures, and offline loading. Reports
 are written to `qa/report.json`. Screenshot comparisons run in memory; no
 screenshot directory is created.
@@ -55,24 +55,28 @@ animated fans and geometry landmarks remain available for inspection.
 - Before batching, a 0.5-unit width insertion through authored X `0.1` to
   `1.95` widens the chimney and rear offices toward **−X**, rightward in the
   rear view. Adjoining walls and roof extend with them; doors, windows and
-  fittings retain their dimensions.
+  fittings retain their dimensions. The building also extends 20% along **−Z**
+  from the front, with doors, windows, fixtures and AC units kept at their
+  original sizes and spaced along the longer walls.
 - Seven AC units sit across the rear roofs: three on the office roof and four
   on the taller block. Units 1–5 face **−Z**; units 6–7 face **+X**, leftward
   in the rear view.
-- The main roof is one sloped slab. Walls meet its underside, with open eaves
-  on the sides and rear.
+- The main roof is one sloped slab with shortened rear eaves. It meets the tower
+  without a gap.
 - The service elevation has a wider rear projection and two deeper, wider lower
-  piers. The upper windows share a lowered sill line; the glazed door sits near
-  the front corner. Four sunshade panels form one run, with the front panel
-  separate. The paired drainpipes wrap onto the front face near the corner.
-- Six angled wall lights follow the annotated window elevation: one on the
+  piers. The upper windows share a lowered sill line; a wide window and light sit
+  between the piers, and the glazed door sits near the front corner. Four
+  extended sunshade panels form one run, with the front panel separate. Three
+  AC units are centered on the front pier. The paired drainpipes wrap onto the
+  front face near the corner.
+- Six downward-angled wall lights follow the annotated window elevation: one on the
   stairwell return, three along the lower windows, one at the rear corner,
   and one on the short return wall beside the rear door.
-- The rear block extends to Z `−12.5` and reaches Y `7.655`; its adjoining
+- Before the length extension, the rear block extends to Z `−12.5` and reaches Y `7.655`; its adjoining
   upper and lower volumes also project outward. The balcony floor is Y `3.75`,
-  with light gray rails on a 1.55-metre landing. Paired white louvers face the landing and ground level;
+  with light gray rails on a landing. Paired white louvers face the landing and ground level;
   single blue doors sit flush against the block’s side. Narrow two-pane windows
-  with layered metal frames sit close together at Z `−11.6`, near the pipe
+  with layered metal frames sit close together near the pipe
   corner; the rear face is blank.
   The office windows share the same frame and panes; the upper pair is spaced
   symmetrically and the lower window is centered in its wall. A 2.4-metre open grated platform with blue-gray
@@ -95,7 +99,8 @@ Fullscreen closes the drawer and hides the menu button. Exit with Escape or the
 browser’s native fullscreen control to restore it.
 
 Night mode dims the daylight, turns on warm spotlights at each wall fixture,
-and adds a restrained emissive glow to windows and glazed doors. The TEC lettering
+and adds translucent beams from the fixtures and a restrained emissive glow to
+windows and glazed doors. The TEC lettering
 has a soft white backlight shaped around the letters. Fixture lights use a shared
 procedural glow texture and do not allocate shadow maps.
 `src/scene/night.js` builds these effects after the final geometry transforms.
@@ -107,7 +112,7 @@ Three.js `OrbitControls`; panning is disabled. Auto orbit is an explicit toggle
 with a steady camera speed, approximately one revolution every 100 seconds.
 Auto orbit preserves the current camera distance and zoom. It does not
 automatically reframe the building; use scroll or pinch to adjust the view.
-Dragging, zooming, keyboard navigation, and resetting stop it immediately.
+Dragging, zooming, and resetting stop it immediately.
 Pause holds both the camera and fans; play resumes the selected motion.
 
 Auto orbit is off on load, including with reduced motion. Reduced motion also
