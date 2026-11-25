@@ -9,6 +9,7 @@ const template=(await readFile('src/index.html','utf8')).replace('</head>',`<!--
 const script=await readFile('dist/app.js','utf8');
 const favicon=await readFile('src/favicon.svg');
 await writeFile('dist/favicon.svg',favicon);
+await writeFile('dist/social-preview.png',await readFile('src/social-preview.png'));
 await writeFile('dist/index.html',template.replace('<!-- APP -->','<script src="./app.js"></script>'));
 await writeFile('dist/tec-caal.html',template.replace('./favicon.svg',`data:image/svg+xml;base64,${favicon.toString('base64')}`).replace('<!-- APP -->',()=>`<script>${script.replace(/<\/script/gi,'<\\/script')}</script>`));
 console.log('Built dist/index.html and standalone dist/tec-caal.html');
