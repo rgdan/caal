@@ -9,7 +9,9 @@ and geometry authored by hand in Three.js.
 
 [View live](https://rgdan.github.io/caal/) · [Run locally](#run-locally) · [Controls](#take-a-look-around) · [Development](docs/README.md)
 
-![The TEC CAAL, seen from the front and service side](docs/images/overview.png)
+![A full orbit around the TEC CAAL model](docs/images/orbit.gif)
+
+[View a still image](docs/images/overview.png)
 
 </div>
 
