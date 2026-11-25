@@ -9,7 +9,7 @@ try {
   const look = createStrokedToon(renderer, { ink: 0x454a41, thickness: .0022, maxDpr: 1.75 });
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(28, 1, .1, 250);
-  scene.add(new THREE.HemisphereLight(0xe8f1fa, 0xa2aa80, 2.0));
+  const hemisphere=new THREE.HemisphereLight(0xe8f1fa, 0xa2aa80, 2.0);scene.add(hemisphere);
   const sun = new THREE.DirectionalLight(0xfff2d9, 2.5);
   sun.position.set(-12, 24, 15); sun.castShadow = true;
   Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 65 });
@@ -17,6 +17,31 @@ try {
   sun.shadow.bias = -.0003; sun.shadow.normalBias = .025; scene.add(sun);
   const fill = new THREE.DirectionalLight(0xd6e9f7, .65); fill.position.set(15, 10, -10); scene.add(fill);
   const campus = createCampus(look); scene.add(campus.root);
+  let night=false;
+  const backgrounds={day:'#f5f4ee',night:'#111c2a'};
+  const backgroundInput=document.querySelector('#background-color');
+  const nightButton=document.querySelector('#night');
+  function applyBackground() {
+    const color=backgrounds[night?'night':'day'];
+    document.documentElement.style.setProperty('--scene-background',color);
+    document.querySelector('meta[name=theme-color]').content=color;
+    backgroundInput.value=color;
+  }
+  function setNight(enabled) {
+    night=enabled;
+    campus.nightLighting.setNight(night);
+    hemisphere.intensity=night?.28:2;
+    sun.intensity=night?.08:2.5;sun.color.setHex(night?0xb7cdff:0xfff2d9);
+    fill.intensity=night?.18:.65;
+    document.documentElement.toggleAttribute('data-night',night);
+    nightButton.setAttribute('aria-pressed',String(night));
+    applyBackground();render();
+  }
+  backgroundInput.addEventListener('input',()=>{
+    if(!/^#[0-9a-f]{6}$/i.test(backgroundInput.value))return;
+    backgrounds[night?'night':'day']=backgroundInput.value;applyBackground();
+  });
+  nightButton.addEventListener('click',()=>setNight(!night));
   const target = new THREE.Vector3(0, 3.8, -1);
   const direction = new THREE.Vector3(-.7, .7, 1.8).normalize();
   const corners = [];
@@ -36,10 +61,10 @@ try {
   const autoOrbitButton = document.querySelector('#auto-orbit');
   function setAutoOrbit(enabled) {
     autoOrbit=enabled;
-    autoOrbitButton.textContent=enabled ? 'Stop orbit' : 'Auto orbit';
+    autoOrbitButton.setAttribute('aria-label',enabled ? 'Stop orbit' : 'Auto orbit');
     autoOrbitButton.setAttribute('aria-pressed',String(enabled));
   }
-  function syncPause() { pause.textContent = playing ? 'Pause motion' : 'Play motion'; pause.setAttribute('aria-pressed', String(!playing)); }
+  function syncPause() { pause.setAttribute('aria-label',playing ? 'Pause motion' : 'Play motion'); pause.setAttribute('aria-pressed', String(playing)); }
   function render() { campus.evaluate(time); look.render(scene,camera); }
   function fit() {
     const { width, height } = canvas.getBoundingClientRect(); if(width < 2 || height < 2) return;
@@ -67,6 +92,20 @@ try {
   orbit.controls.addEventListener('start',()=>setAutoOrbit(false));
   canvas.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')||e.key.toLowerCase()==='r')setAutoOrbit(false);});
   document.querySelector('#reset').addEventListener('click',()=>{setAutoOrbit(false);orbit.reset();});
+  const menuButton=document.querySelector('#menu-toggle');
+  const settings=document.querySelector('#settings');
+  function closeSettings(instant=false) { settings.classList.toggle('instant',instant);settings.close(); }
+  menuButton.addEventListener('click',event=>{
+    settings.classList.toggle('instant',event.detail===0);
+    settings.showModal();menuButton.setAttribute('aria-expanded','true');
+  });
+  document.querySelector('#menu-close').addEventListener('click',event=>closeSettings(event.detail===0));
+  settings.addEventListener('cancel',()=>settings.classList.add('instant'));
+  settings.addEventListener('close',()=>menuButton.setAttribute('aria-expanded','false'));
+  settings.addEventListener('click',event=>{
+    const bounds=settings.getBoundingClientRect();
+    if(event.target===settings&&(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom))closeSettings();
+  });
   const fullscreenButton=document.querySelector('#fullscreen');
   fullscreenButton.hidden=!document.fullscreenEnabled;
   fullscreenButton.addEventListener('click',async()=>{
@@ -77,8 +116,8 @@ try {
   });
   document.addEventListener('fullscreenchange',()=>{
     const active=Boolean(document.fullscreenElement);
-    fullscreenButton.textContent=active?'Exit fullscreen':'Fullscreen';
     fullscreenButton.setAttribute('aria-pressed',String(active));
+    if(active)closeSettings(true);
   });
   window.addEventListener('resize',fit);
   syncPause();fit();
@@ -97,10 +136,11 @@ try {
       render();
     }
   });
-  window.__diorama={ THREE, scene, camera, renderer, ...campus, orbit, freeze,
+  window.__diorama={ THREE, scene, camera, renderer, ...campus, orbit, freeze, setNight,
     view(pos,tgt){camera.position.fromArray(pos);orbit.controls.target.fromArray(tgt);orbit.controls.update();render();},
     audit:{loop:12,movers:[],emitters:[]},
     get autoOrbit(){return autoOrbit;},get time(){return time;},get playing(){return playing;},
+    get night(){return night;},
   };
   window.__dioramaReady=true;
   document.querySelector('#loading').hidden=true;

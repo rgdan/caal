@@ -23,8 +23,11 @@ interacting with the scene puts you back in control.
 | :--- | :--- |
 | Drag / arrow keys | Orbit the building |
 | Scroll / pinch | Zoom |
+| **Menu** | Open the compact scene controls |
 | **Auto orbit** | Start a slow orbit; select **Stop orbit** to stop |
 | **Pause motion** | Pause both the camera tour and fan animation |
+| **Night** | Light the wall fixtures and softly illuminate windows and glass doors |
+| **Background** | Choose a scene color; day and night keep separate choices |
 | **Fullscreen** | Hide controls and expand the viewer; press **Esc** or use the browser’s fullscreen control to leave |
 | **Reset view** / **R** | Stop the tour and return to the opening view |
 

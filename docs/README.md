@@ -83,8 +83,19 @@ All building geometry is authored here, with no downloaded models or textures.
 
 ## Camera and motion
 
-Fullscreen hides the footer controls. Exit with Escape or the browser’s native
-fullscreen control to restore them.
+The scene shows a single menu button. Its native dialog slides in from the left
+and contains the orbit, motion, night, background, reset and fullscreen controls.
+Escape or a click outside closes it and returns focus to the menu button.
+Keyboard and reduced-motion preferences avoid the sliding transition.
+Fullscreen closes the drawer and hides the menu button. Exit with Escape or the
+browser’s native fullscreen control to restore it.
+
+Night mode dims the daylight, turns on warm spotlights at each wall fixture,
+and adds a restrained emissive glow to windows and glazed doors. The glow uses
+a shared procedural texture; fixture lights do not allocate shadow maps.
+`src/scene/night.js` builds these effects after the final geometry transforms.
+The background color picker updates the whole canvas surround, including
+fullscreen. Day and night retain separate color choices for the current session.
 
 The opening view fits actual mesh vertices to the viewport. Manual orbit uses
 Three.js `OrbitControls`; panning is disabled. Auto orbit is an explicit toggle

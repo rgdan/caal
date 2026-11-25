@@ -4,6 +4,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import signTypeface from 'three/examples/fonts/gentilis_regular.typeface.json';
+import { createNightLighting } from './night.js';
 
 export const REQUIRED = ['building', 'front', 'right', 'windows', 'tower', 'service', 'drainage', 'rear', 'landscape'];
 
@@ -20,6 +21,7 @@ export function createCampus(look) {
     outline: !['glass', 'darkGlass'].includes(k),
   })]));
   const fans = [];
+  const fixtures=[],glazing=[];
   const fixedSize = new Set();
   const landmarks = {};
   const boxGeo = new THREE.BoxGeometry(1, 1, 1);
@@ -44,6 +46,7 @@ export function createCampus(look) {
   function windowAt(parent, x, y, z, w = .83, h = 2.15, angle = 0) {
     const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = angle; parent.add(g);
     fixedSize.add(g);
+    glazing.push({parent:g,width:w,height:h,depth:.095});
     box(g, m.darkGlass, 0, 0, -.014, w, h, .055);
     box(g, m.glass, 0, h * .12, .018, w - .11, h * .69, .022);
     for (const sx of [-1, 1]) box(g, m.trim, sx * (w / 2 - .025), 0, .045, .05, h + .06, .085);
@@ -54,6 +57,7 @@ export function createCampus(look) {
   function awningWindow(parent,x,y,z,w=.64,h=2.12,angle=0) {
     const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=angle;parent.add(g);
     fixedSize.add(g);
+    glazing.push({parent:g,width:w,height:h,depth:.10});
     box(g,m.darkGlass,0,0,0,w,h,.055);
     for(const x of [-w/2,w/2])box(g,m.trim,x,0,.055,.047,h+.05,.085);
     for(const yy of [-h/2,-h*.365,h*.055,h/2])box(g,m.trim,0,yy,.055,w,.045,.085);
@@ -117,6 +121,7 @@ export function createCampus(look) {
   fixedSize.add(landmarks.frontDoor);
   landmarks.frontDoor.position.set(-2.3,1.67,4.045);front.add(landmarks.frontDoor);
   const doubleDoor=landmarks.frontDoor;
+  glazing.push({parent:doubleDoor,width:1.58,height:2.62,depth:.115});
   for(const x of [-.76,0,.76])box(doubleDoor,m.metal,x,0,.035,.055,2.68,.10);
   for(const y of [-1.31,.97,1.31])box(doubleDoor,m.metal,0,y,.035,1.58,.065,.10);
   landmarks.frontDoorGlass=[];
@@ -200,6 +205,7 @@ export function createCampus(look) {
   landmarks.leftLowerWindows=[windowAt(windows,-6.38,1.87,-7.0,.45,1.95,-Math.PI/2),windowAt(windows,-6.38,1.87,-5.7,.45,1.95,-Math.PI/2),windowAt(windows,-6.38,1.87,-3.525,.52,1.95,-Math.PI/2)];
   const glazedDoor=new THREE.Group();glazedDoor.position.set(-5.635,1.67,1.45);glazedDoor.rotation.y=-Math.PI/2;service.add(glazedDoor);landmarks.leftDoor=glazedDoor;
   fixedSize.add(glazedDoor);
+  glazing.push({parent:glazedDoor,width:1.02,height:2.68,depth:.115});
   glazedDoor.position.y=1.89;glazedDoor.scale.y=1.17;
   for(const x of [-.48,.48])box(glazedDoor,m.metal,x,0,.035,.065,2.68,.10);
   for(const y of [-1.31,.97,1.31])box(glazedDoor,m.metal,0,y,.035,1.02,.065,.10);
@@ -267,6 +273,7 @@ export function createCampus(look) {
   landmarks.rearLowerWindow=windowAt(rear,-.6,1.95,-10.125,.72,2.20,Math.PI);
   landmarks.rearDoor=door(rear,.93,1.75,-7.76,Math.PI);
   landmarks.rearDoor.scale.y=1.15;
+  glazing.push({parent:landmarks.rearDoor,width:.87,height:2.42,depth:.125});
   for(const [y,h] of [[.77,.55],[-.74,.65]])box(landmarks.rearDoor,m.darkGlass,0,y,.09,.77,h,.025);
   for(const y of [.45,-.37])box(landmarks.rearDoor,m.metal,0,y,.105,.87,.045,.025);
   box(landmarks.rearDoor,m.trim,0,.17,.09,.25,.10,.015);
@@ -316,6 +323,7 @@ export function createCampus(look) {
   landmarks.rearServiceWindows=[];
   for(const [y,h,split] of [[2.20,2.70,.08],[5.425,2.95,.14]]) {
     const g=new THREE.Group();g.position.set(-3.825,y,-11.60);g.rotation.y=-Math.PI/2;balcony.add(g);
+    glazing.push({parent:g,width:.64,height:h,depth:.11});
     box(g,m.dark,0,0,0,.64,h+.06,.04);
     for(const [bottom,top] of [[-h/2+.045,h*split-.04],[h*split+.04,h/2-.045]]) {
       box(g,m.darkGlass,0,(bottom+top)/2,.025,.51,top-bottom,.018);
@@ -349,6 +357,7 @@ export function createCampus(look) {
     const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=angle;parent.add(g);
     fixedSize.add(g);
     const fixture=new THREE.Group();fixture.rotation.x=tilt;g.add(fixture);
+    fixtures.push({parent:g,tilt});
     box(fixture,m.dark,0,0,.06,.35,.2,.18,.035);box(fixture,m.cream,0,-.025,.16,.26,.1,.015);
     return g;
   }
@@ -411,9 +420,10 @@ export function createCampus(look) {
       mesh(assembly,merged,mat,0,0,0); geos.forEach(g=>g.dispose());
     }
   }
+  const nightLighting=createNightLighting({root,look,fixtures,glazing,materials:m});
   function evaluate(t) {
     fans.forEach((f,i)=>{f.rotation.z=t*2.6+i*.6;});
     root.updateMatrixWorld(true);
   }
-  return { root, assemblies, fans, landmarks, evaluate, required: REQUIRED };
+  return { root, assemblies, fans, landmarks, evaluate, nightLighting, required: REQUIRED };
 }
