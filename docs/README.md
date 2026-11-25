@@ -61,6 +61,10 @@ animated fans and geometry landmarks remain available for inspection.
   in the rear view.
 - The main roof is one sloped slab. Walls meet its underside, with open eaves
   on the sides and rear.
+- The service elevation has a wider rear projection and two deeper, wider lower
+  piers. The upper windows share a lowered sill line; the glazed door sits near
+  the front corner. Four sunshade panels form one run, with the front panel
+  separate. The paired drainpipes wrap onto the front face near the corner.
 - Six angled wall lights follow the annotated window elevation: one on the
   stairwell return, three along the lower windows, one at the rear corner,
   and one on the short return wall beside the rear door.
@@ -92,8 +96,8 @@ browser’s native fullscreen control to restore it.
 
 Night mode dims the daylight, turns on warm spotlights at each wall fixture,
 and adds a restrained emissive glow to windows and glazed doors. The TEC lettering
-has a separate white backlight; its daytime ink returns when night mode is off. The glow uses
-a shared procedural texture; fixture lights do not allocate shadow maps.
+has a soft white backlight shaped around the letters. Fixture lights use a shared
+procedural glow texture and do not allocate shadow maps.
 `src/scene/night.js` builds these effects after the final geometry transforms.
 The background color picker updates the whole canvas surround, including
 fullscreen. Day and night retain separate color choices for the current session.

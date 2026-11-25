@@ -72,7 +72,7 @@ export function createCampus(look) {
   }
   function roof(parent, x, y, z, w, d, tilt) {
     const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.x = tilt; parent.add(g);
-    const left=.20-x,right=2.0-x,back=(2.5-z+Math.sin(tilt)*.09)/Math.cos(tilt),frontRight=(4.15-z+Math.sin(tilt)*.09)/Math.cos(tilt);
+    const left=.20-x,right=2.0-x,back=(3.075-z+Math.sin(tilt)*.09)/Math.cos(tilt),frontRight=(4.70-z+Math.sin(tilt)*.09)/Math.cos(tilt);
     const outline=(width,depth)=>[[-width/2,-depth/2],[width/2,-depth/2],[width/2,frontRight],[right,frontRight],[right,back],[left,back],[left,frontRight],[-width/2,frontRight]];
     shape(g,m.navy,outline(w,d),-.005,.14);
     const surface=shape(g,m.roof,outline(w+.07,d+.07),.09,.10);
@@ -85,12 +85,12 @@ export function createCampus(look) {
     return surface;
   }
   const { building, front, right, windows, tower, service, drainage, rear, landscape } = assemblies;
-  front.position.x=1.7; tower.position.x=1.7; right.position.x=1.7; rear.position.x=1.7;
+  front.position.x=1.7; tower.position.x=1.7; tower.position.z=.55; right.position.x=1.7; rear.position.x=1.7;
   // +Z is the sign/entrance front; +X is photo 2; the service elevation is -X.
   landmarks.groundFloor=box(building, m.wall, .6, 2.08, -1.9, 11.8, 3.55, 11.4, .025);
   box(building, m.wall, 1.0, 6.08, -1.9, 12.6, 4.45, 11.4, .025);
   const roofTilt=.18,roofY=9.7175;
-  landmarks.mainRoof=roof(building,.85,roofY,-1.15,15.6,18.4,roofTilt);
+  landmarks.mainRoof=roof(building,.85,roofY,-1.15,15.6,17.1,roofTilt);
   function wallToRoof(x,z,w,d) {
     const geo=new THREE.BoxGeometry(w,1,d),p=geo.attributes.position;
     for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)>0?roofY-Math.tan(roofTilt)*(p.getZ(i)+z+1.15)-.145/Math.cos(roofTilt):8.2);
@@ -98,15 +98,24 @@ export function createCampus(look) {
   }
   wallToRoof(1,-1.9,12.6,11.4);
   wallToRoof(-2.675,3.9,5.85,.2);
-  wallToRoof(-5.45,-.7,.30,9.0);
+  wallToRoof(-5.45,-1.9,.30,11.4);
 
   // The annotated plan defines two forward masses and two genuinely recessed bays.
   // One closed facade removes the internal outline between overlapping wall boxes.
-  landmarks.signWall=shape(front,m.wall,[[.25,4],[7.13,4],[7.13,1.745],[5.53,1.745],[5.53,3.76],[.25,3.76]],8.6,8.3);
+  landmarks.signWall=shape(front,m.wall,[[.25,4],[5.53,4],[5.53,3.76],[.25,3.76]],8.6,8.3);
+  landmarks.rightStairBlock=shape(front,m.wall,[[5.53,4],[7.13,4],[7.13,1.0],[5.53,1.0]],7.65,7.35);
   landmarks.leftBlock=box(front,m.wall,-5.225,4.25,4.55,4.15,7.9,1.5);
-  box(front,m.trim,-5.225,8.26,4.55,4.3,.12,1.65,.015);
+  landmarks.leftBlock.position.z+=.55;
+  // The continuous service wall supplies the -X face; the -Z face is internal.
+  const leftBlockGeometry=landmarks.leftBlock.geometry.clone(),leftBlockIndices=leftBlockGeometry.index.array;
+  leftBlockGeometry.setIndex([...leftBlockIndices.slice(0,6),...leftBlockIndices.slice(12,30)]);
+  leftBlockGeometry.clearGroups();landmarks.leftBlock.geometry=leftBlockGeometry;
+  box(front,m.trim,-5.225,8.26,4.825,4.3,.12,2.20,.015);
   landmarks.entryBackWall=box(front,m.wall,-2.3,4.25,3.9,1.7,7.9,.2);
-  awningWindow(front,-2.05,5.5,4.035);
+  const entryReturnMaterial=m.wall.clone();entryReturnMaterial.userData.outlineParameters={visible:false};
+  box(front,entryReturnMaterial,-3.15,4.25,4.92,.01,7.9,1.85);
+  awningWindow(front,-1.79,5.5,4.035);
+  awningWindow(front,-3.135,5.5,4.85,.64,2.12,Math.PI/2);
   landmarks.frontWindows=[awningWindow(front,.7,5.5,4.025),awningWindow(front,.7,1.9,4.025)];
   function door(parent,x,y,z,angle=0) {
     const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=angle;parent.add(g);
@@ -133,8 +142,8 @@ export function createCampus(look) {
   }
   box(doubleDoor,m.concrete,0,-1.35,.20,1.7,.08,.6);
   landmarks.frontDoor.name='recessed-main-entrance';
-  landmarks.serviceDoor=door(front,1.55,1.54,4.045);
-  box(front,m.trim,-2.3,3.79,4.64,1.7,.15,1.3);
+  landmarks.serviceDoor=door(front,1.65,1.54,4.045);
+  box(front,m.trim,-2.3,3.79,4.92,1.7,.15,1.85);
   box(front,m.concrete,-2.3,.33,4.65,1.7,.06,1.3);
   const font=new FontLoader().parse(signTypeface);
   function lettering(text,x,y,z,size) {
@@ -148,25 +157,25 @@ export function createCampus(look) {
   const signBottom=landmarks.sign.position.y+letters.min.y,signTop=landmarks.sign.position.y+letters.max.y;
   landmarks.signDivider=box(front,m.navy,dividerX,(signBottom+signTop+.1)/2,4.065,.027,signTop-signBottom+.22,.055);
   landmarks.signWords=[lettering('Tecnológico',dividerX+.16,signTop-.22,4.035,.29),lettering('de Costa Rica',dividerX+.16,signBottom+.015,4.035,.27)];
-  box(front,m.trim,3.69,8.64,4.0,6.91,.06,.16);
+  box(front,m.trim,2.8825,8.64,4.0,5.295,.06,.16);
 
   landmarks.chimneyBody=box(tower,m.yellow,-.6,5.63,3.9,1.7,10.65,2.75,.02);
   landmarks.towerBlue=box(tower,m.blue,-.6,5.63,5.295,1.73,10.65,.07);
   for(const x of [-1.47,.27])box(tower,m.navy,x,5.63,5.18,.035,10.65,.23);
   box(tower,m.trim,-.6,10.99,3.9,1.85,.10,2.88);
-  const towerCabinet=new THREE.Group();towerCabinet.position.set(-.6,1.45,5.49);tower.add(towerCabinet);fixedSize.add(towerCabinet);
-  box(towerCabinet,m.blue,0,0,0,1.08,2.3,.56,.025);
-  box(towerCabinet,m.navy,0,.01,.30,.88,2.08,.035);
-  for(let y=.5;y<2.45;y+=.10)box(towerCabinet,m.blue,0,y-1.45,.33,.82,.026,.025);
+  const towerCabinet=new THREE.Group();towerCabinet.position.set(-.6,1.45,5.64);tower.add(towerCabinet);fixedSize.add(towerCabinet);
+  box(towerCabinet,m.blue,-.225,0,0,1.53,2.3,.86,.025);
+  box(towerCabinet,m.navy,0,.01,.45,.88,2.08,.035);
+  for(let y=.5;y<2.45;y+=.10)box(towerCabinet,m.blue,0,y-1.45,.48,.82,.026,.025);
 
   // Right side: five upper window groups above an inset lower floor.
-  box(right,m.wall,5.2,2.08,2.77,.82,3.55,2.06,.025);
-  landmarks.rightStairBlock=landmarks.signWall;
-  box(right,m.trim,7.13,8.64,2.87,.10,.06,2.25);
-  box(right,m.trim,6.33,8.64,1.745,1.65,.06,.10);
-  landmarks.rightStairwell=windowAt(right,7.16,5.6,3.0,.82,4.05,Math.PI/2);
-  windowAt(right,7.16,1.73,3.0,.82,2.45,Math.PI/2);
-  for(const [i,z] of [1.0,-.85,-2.75,-4.65,-6.55].entries()) {
+  box(right,m.wall,5.2,2.08,2.4,.82,3.55,2.8,.025);
+  box(right,m.trim,7.13,7.70,2.5,.10,.10,3.0);
+  box(right,m.trim,6.33,7.70,1.0,1.65,.10,.10);
+  box(right,m.trim,6.33,7.70,4.0,1.65,.10,.10);
+  landmarks.rightStairwell=windowAt(right,7.16,5.9,2.5,.82,2.3,Math.PI/2);
+  windowAt(right,7.16,1.9,2.5,.82,2.3,Math.PI/2);
+  for(const [i,z] of [-.1,-1.8,-3.5,-5.2,-6.9].entries()) {
     if(i===0||i===4)windowAt(right,5.625,6.18,z,.8,2.4,Math.PI/2);
     else {
       windowAt(right,5.625,6.18,z+.43,.30,2.4,Math.PI/2);
@@ -174,27 +183,19 @@ export function createCampus(look) {
     }
     windowAt(right,4.825,1.83,z,.68,2.0,Math.PI/2);
   }
-  for(const z of [-.7,-2.7,-4.7]) {
-    box(right,m.metal,5.65,8.0,z,.018,.42,.25);
-    for(const yy of [7.87,8.03,8.16])for(const zz of [-.065,.065])box(right,m.dark,5.667,yy,z+zz,.01,.022,.022);
-  }
   landmarks.rightWindowWall=right;
 
-  // The red side outline alternates projecting piers with narrower inset bays.
-  box(service,m.wall,-5.44,4.25,3.2,.32,7.9,1.2);
-  box(service,m.wall,-5.45,5.95,-1.3,.30,4.7,7.8);
-  landmarks.leftRearWing=box(service,m.wall,-5.825,4.25,-6.4,1.05,7.9,2.4);
-  landmarks.leftRearRise=wallToRoof(-5.825,-6.4,1.05,2.4);
-  landmarks.leftWindowPier=box(service,m.wall,-5.82,1.95,-3.525,1.06,3.3,1.95,.025);
-  landmarks.leftFrontPier=box(service,m.wall,-5.82,1.95,-.55,1.06,3.3,1.95,.025);
-  box(service,m.wall,-5.45,1.95,-2.0375,.3,3.3,1.025);
-  box(service,m.wall,-5.45,1.95,1.5125,.3,3.3,2.175);
-  box(service,m.wall,-5.45,1.95,-4.85,.3,3.3,.7);
-  for(const z of [-3.525,-.55])box(service,m.trim,-5.82,3.66,z,1.18,.12,2.1,.015);
-  landmarks.leftRearWindows=[awningWindow(windows,-6.38,5.9,-7.0,.43,1.95,-Math.PI/2),awningWindow(windows,-6.38,5.9,-5.7,.43,1.95,-Math.PI/2)];
+  // One continuous wall keeps the enlarged piers and recessed bays free of internal seams.
+  box(service,m.wall,-5.46,4.3,-.875,.30,8.0,13.45);
+  landmarks.leftRearWing=box(service,m.wall,-5.825,4.25,-6.125,1.05,7.9,2.95);
+  landmarks.leftRearRise=wallToRoof(-5.825,-6.125,1.05,2.95);
+  landmarks.leftWindowPier=box(service,m.wall,-5.975,2.15,-2.65,1.35,3.7,2.20,.025);
+  landmarks.leftFrontPier=box(service,m.wall,-5.975,2.15,1.225,1.35,3.7,2.90,.025);
+  for(const [z,width] of [[-2.65,2.35],[1.225,3.05]])box(service,m.trim,-5.975,4.06,z,1.47,.12,width,.015);
+  landmarks.leftRearWindows=[windowAt(windows,-6.38,5.70,-7.0,.35,2.45,-Math.PI/2),windowAt(windows,-6.38,5.70,-5.25,.35,2.45,-Math.PI/2)];
   landmarks.leftUpperWindows=[];
-  for(const [i,z] of [-4.8,-3.35,-1.9,-.45,1.0].entries()) {
-    const group=new THREE.Group();group.position.set(-5.625,6.05,z);windows.add(group);
+  for(const [i,z] of [-4.25,-2.55,-.4,1.75,3.55].entries()) {
+    const group=new THREE.Group();group.position.set(-5.635,5.70,z);windows.add(group);
     if(i===0||i===4)windowAt(group,0,0,0,i===0?.35:.72,2.45,-Math.PI/2);
     else {
       windowAt(group,0,0,-.40,.29,2.45,-Math.PI/2);
@@ -202,8 +203,8 @@ export function createCampus(look) {
     }
     landmarks.leftUpperWindows.push(group);
   }
-  landmarks.leftLowerWindows=[windowAt(windows,-6.38,1.87,-7.0,.45,1.95,-Math.PI/2),windowAt(windows,-6.38,1.87,-5.7,.45,1.95,-Math.PI/2),windowAt(windows,-6.38,1.87,-3.525,.52,1.95,-Math.PI/2)];
-  const glazedDoor=new THREE.Group();glazedDoor.position.set(-5.635,1.67,1.45);glazedDoor.rotation.y=-Math.PI/2;service.add(glazedDoor);landmarks.leftDoor=glazedDoor;
+  landmarks.leftLowerWindows=[windowAt(windows,-6.38,1.87,-7.0,.45,1.95,-Math.PI/2),windowAt(windows,-6.38,1.92,-5.25,.72,2.15,-Math.PI/2),windowAt(windows,-6.68,1.92,-2.65,.72,2.15,-Math.PI/2),windowAt(windows,-5.635,1.92,-.90,.80,2.15,-Math.PI/2)];
+  const glazedDoor=new THREE.Group();glazedDoor.position.set(-5.635,1.67,3.25);glazedDoor.rotation.y=-Math.PI/2;service.add(glazedDoor);landmarks.leftDoor=glazedDoor;
   fixedSize.add(glazedDoor);
   glazing.push({parent:glazedDoor,width:1.02,height:2.68,depth:.115});
   glazedDoor.position.y=1.89;glazedDoor.scale.y=1.17;
@@ -229,32 +230,33 @@ export function createCampus(look) {
     for (const foot of [-1, 1]) box(g, m.metal, foot * size * .32, -size * .44, 0, .055, size * .1, size * .53);
     return g;
   }
-  for(let i=0;i<3;i++)ac(service,-6.48,1.05+i*.96,-1.0,.84,-Math.PI/2);
-  box(service,m.concrete,-7.05,.38,-4.1,1.1,.17,6.3,.025);
-  for(let i=0;i<7;i++)ac(service,-7.05,.9,-6.75+i*.83,.74,-Math.PI/2);
-  for(const x of [-6.5,-6.65])beam(service,m.rail,[x,.74,-6.9],[x,.74,-1.1],.035);
-  for(const z of [-6.5,-4,-1.5])beam(service,m.rail,[-6.57,.38,z],[-6.57,.74,z],.035);
+  for(let i=0;i<3;i++)ac(service,-6.78,1.05+i*.96,1.225,.84,-Math.PI/2);
   landmarks.leftSunshades=[];
-  for(let i=0;i<5;i++) {
-    const shade=new THREE.Group();shade.position.set(-6.18,7.8,-4.275+i*1.45);service.add(shade);
-    for(const x of [-.55,.55])box(shade,m.blue,x,0,0,.045,.07,1.45);
-    for(const z of [-.725,.725])box(shade,m.blue,0,0,z,1.12,.07,.045);
-    for(let x=-.47;x<.5;x+=.11)box(shade,m.metal,x,0,0,.014,.016,1.38);
-    for(let z=-.64;z<.7;z+=.1)box(shade,m.metal,0,0,z,1.05,.016,.014);
-    for(const z of [-.7,.7]) {
-      box(shade,m.blue,.50,.13,z,.055,.26,.065);
-      beam(shade,m.metal,[.5,.25,z],[-.5,.04,z],.02,6);
-      box(shade,m.metal,.56,.21,z,.04,.18,.13);
+  for(const [i,length] of [1.65,1.65,1.65,1.65,1.6].entries()) {
+    const shade=new THREE.Group();shade.position.set(-6.48,7.8,i<4?-4.25+(i+.5)*length:3.55);service.add(shade);
+    for(const x of [-.85,.85])box(shade,m.blue,x,0,0,.045,.07,length);
+    for(const z of [-length/2,length/2])box(shade,m.blue,0,0,z,1.72,.07,.045);
+    for(let x=-.77;x<.8;x+=.11)box(shade,m.metal,x,0,0,.014,.016,length-.07);
+    for(let z=-length/2+.085;z<length/2;z+=.1)box(shade,m.metal,0,0,z,1.65,.016,.014);
+    const supports=i===4?[-length/2+.025,length/2-.025]:[[-4.225],[-1.75],[],[.8,2.325]][i].map(z=>z-shade.position.z);
+    for(const z of supports) {
+      box(shade,m.blue,.80,.13,z,.055,.26,.065);
+      beam(shade,m.metal,[.8,.25,z],[-.8,.04,z],.02,6);
+      box(shade,m.metal,.86,.21,z,.04,.18,.13);
     }
     landmarks.leftSunshades.push(shade);
   }
 
-  for(const z of [2.0,2.21,2.42]) {
-    beam(drainage,m.trim,[8.9,.35,z],[8.9,8.32,z],.06,10);
-    beam(drainage,m.trim,[8.9,8.32,z],[8.73,8.48,z],.06,10);
+  for(const z of [1.30,1.50,1.70]) {
+    beam(drainage,m.trim,[8.9,.35,z],[8.9,7.49,z],.06,10);
+    beam(drainage,m.trim,[8.9,7.49,z],[8.73,7.62,z],.06,10);
     for(const y of [1.4,4.1,6.7])box(drainage,m.metal,8.9,y,z,.17,.05,.16);
   }
-  for(const z of [2.65,2.85])beam(drainage,m.trim,[-5.64,.32,z],[-5.64,8.25,z],.06,10);
+  for(const x of [-5.39,-5.18]) {
+    beam(drainage,m.trim,[x,.32,6.04],[x,8.10,6.04],.06,10);
+    beam(drainage,m.trim,[x,8.10,6.04],[x,8.20,6.04],.06,10);
+  }
+  for(const y of [1.4,4.1,6.7])box(drainage,m.metal,-5.285,y,6.08,.40,.05,.14);
   for(const x of [-3.68,-3.5]) {
     beam(drainage,m.trim,[x,.45,-12.54],[x,7.45,-12.54],.06,10);
     beam(drainage,m.trim,[x,7.45,-12.54],[x,7.57,-12.42],.06,10);
@@ -293,7 +295,7 @@ export function createCampus(look) {
   rearWallGeo.translate(0,0,-7.7);rearWallGeo.computeVertexNormals();
   landmarks.rearServiceWall=mesh(balcony,rearWallGeo,m.wall,0,0,0);
   landmarks.rearBalconySlab=box(balcony,m.concrete,-5.075,3.57,-8.375,2.55,.36,1.55);
-  for(const [a,b] of [[[-3.8,-9.15],[-6.35,-9.15]],[[-6.35,-9.15],[-6.35,-7.6]]]) {
+  for(const [a,b] of [[[-3.89,-9.06],[-6.26,-9.06]],[[-6.26,-9.06],[-6.26,-7.68]]]) {
     for(const y of [3.98,4.22,4.46,4.72])beam(balcony,m.metal,[a[0],y,a[1]],[b[0],y,b[1]],.019);
     const count=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.5);
     for(let i=0;i<=count;i++) {
@@ -317,12 +319,13 @@ export function createCampus(look) {
   for(const floor of [.31,3.75]) {
     landmarks.maintenanceDoors.push(maintenanceDoor(-5.14,floor+1.28,-7.76,2.04,2,Math.PI));
     const sideDoor=door(balcony,-3.825,floor+1.21,-8.27,-Math.PI/2);
-    sideDoor.remove(sideDoor.children.find(o=>o.material===m.concrete));
+    if(floor>1)sideDoor.remove(sideDoor.children.find(o=>o.material===m.concrete));
     landmarks.maintenanceDoors.push(sideDoor);
   }
   landmarks.rearServiceWindows=[];
   for(const [y,h,split] of [[2.20,2.70,.08],[5.425,2.95,.14]]) {
     const g=new THREE.Group();g.position.set(-3.825,y,-11.60);g.rotation.y=-Math.PI/2;balcony.add(g);
+    fixedSize.add(g);
     glazing.push({parent:g,width:.64,height:h,depth:.11});
     box(g,m.dark,0,0,0,.64,h+.06,.04);
     for(const [bottom,top] of [[-h/2+.045,h*split-.04],[h*split+.04,h/2-.045]]) {
@@ -353,7 +356,7 @@ export function createCampus(look) {
 
   const site = [[-9,-13.2],[9.7,-13.2],[9.7,7],[-9,7]];
   shape(landscape,m.concrete,site,.30,.55);
-  function wallLamp(parent,x,y,z,angle=0,tilt=0) {
+  function wallLamp(parent,x,y,z,angle=0,tilt=.28) {
     const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=angle;parent.add(g);
     fixedSize.add(g);
     const fixture=new THREE.Group();fixture.rotation.x=tilt;g.add(fixture);
@@ -361,38 +364,40 @@ export function createCampus(look) {
     box(fixture,m.dark,0,0,.06,.35,.2,.18,.035);box(fixture,m.cream,0,-.025,.16,.26,.1,.015);
     return g;
   }
-  wallLamp(front,4.6,2.7,4.02);wallLamp(front,-4.8,2.7,5.32);wallLamp(tower,-.6,2.9,5.35);
-  wallLamp(tower,.29,2.9,4.45,Math.PI/2);wallLamp(tower,-1.49,2.9,4.45,-Math.PI/2);
+  wallLamp(front,4.6,2.7,4.02);wallLamp(front,-4.8,2.7,5.87);wallLamp(tower,-.6,2.9,5.35);
+  wallLamp(tower,.29,2.9,4.45,Math.PI/2);
+  landmarks.entranceLights=[wallLamp(tower,-1.49,3.3,4.45,-Math.PI/2),wallLamp(front,-3.14,3.3,4.45,Math.PI/2)];
   landmarks.rightElevationLights=[
-    wallLamp(right,6.35,3.35,1.72,Math.PI,.28),
+    wallLamp(right,6.35,3.35,.975,Math.PI,.28),
     ...[.075,-3.7,-7.12].map(z=>wallLamp(right,4.825,3.35,z,Math.PI/2,.28)),
     wallLamp(rear,3.75,3.35,-7.735,Math.PI,.28),
     wallLamp(rear,.425,3.35,-8.55,Math.PI/2,.28),
   ];
-  wallLamp(service,-5.61,3.2,3.5,-Math.PI/2);wallLamp(service,-6.39,3.2,-3.525,-Math.PI/2);
+  wallLamp(service,-5.625,3.45,-.90,-Math.PI/2);
   wallLamp(rear,-1.575,3.35,-11.2,Math.PI/2,.28);
   wallLamp(balcony,-3.845,3.62,-10.9,-Math.PI/2);
   wallLamp(balcony,-5.14,3.15,-7.76,Math.PI);
 
-  // Add width through the chimney and office strip while keeping openings and fittings their original size.
+  // Widen the front and lengthen the side while keeping openings and fittings their original size.
   const expandedX=x=>x>=1.95?x:x-.5*Math.min(1,(1.95-x)/1.85);
+  const extendedZ=z=>z<4?4+(z-4)*1.2:z;
   root.updateMatrixWorld(true);
-  function expandWidth(object) {
+  function expandBuilding(object) {
     if(fixedSize.has(object)) {
-      const point=object.getWorldPosition(new THREE.Vector3());point.x=expandedX(point.x);
+      const point=object.getWorldPosition(new THREE.Vector3());point.x=expandedX(point.x);point.z=extendedZ(point.z);
       object.position.copy(object.parent.worldToLocal(point));return;
     }
     if(object.isMesh) {
       const geo=object.geometry.clone(),positions=geo.attributes.position,inverse=object.matrixWorld.clone().invert(),point=new THREE.Vector3();
       for(let i=0;i<positions.count;i++) {
-        point.fromBufferAttribute(positions,i).applyMatrix4(object.matrixWorld);point.x=expandedX(point.x);point.applyMatrix4(inverse);
+        point.fromBufferAttribute(positions,i).applyMatrix4(object.matrixWorld);point.x=expandedX(point.x);point.z=extendedZ(point.z);point.applyMatrix4(inverse);
         positions.setXYZ(i,point.x,point.y,point.z);
       }
       geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();object.geometry=geo;
     }
-    for(const child of object.children)expandWidth(child);
+    for(const child of object.children)expandBuilding(child);
   }
-  expandWidth(root);root.updateMatrixWorld(true);
+  expandBuilding(root);root.updateMatrixWorld(true);
   // Center the office windows against the finished, widened wall faces.
   for(const [face,window,fraction] of [[landmarks.rearUpperBay,landmarks.rearUpperWindows[0],.25],[landmarks.rearUpperBay,landmarks.rearUpperWindows[1],.75],[landmarks.rearLowerPier,landmarks.rearLowerWindow,.5]]) {
     const bounds=new THREE.Box3().setFromObject(face),center=new THREE.Box3().setFromObject(window).getCenter(new THREE.Vector3());
@@ -401,7 +406,7 @@ export function createCampus(look) {
   }
   // Keep the plan-defining meshes separate so QA measures the built footprint.
   const preserved=new Set([landmarks.sign,landmarks.signDivider,...landmarks.signWords,landmarks.mainRoof,landmarks.towerBlue,landmarks.leftBlock,landmarks.entryBackWall,landmarks.signWall,landmarks.groundFloor,landmarks.chimneyBody,landmarks.rightStairBlock,landmarks.leftRearWing,landmarks.leftRearRise,landmarks.leftWindowPier,landmarks.leftFrontPier,landmarks.rearTallBlock,landmarks.rearTallCap,landmarks.rearUpperBay,landmarks.rearLowerPier,landmarks.rearBalconySlab,landmarks.rearServiceBeam,landmarks.rearServiceWall]);
-  const moving = new Set([...fans,landmarks.rearBalcony,landmarks.rearCatwalk,catwalkFloor,...landmarks.maintenanceDoors,...landmarks.rearServiceWindows,...landmarks.rearUpperWindows,landmarks.rearLowerWindow,landmarks.frontDoor,landmarks.rearDoor,landmarks.leftDoor,...landmarks.frontWindows.map(w=>w.group),...landmarks.leftRearWindows.map(w=>w.group),...landmarks.leftUpperWindows,...landmarks.leftLowerWindows,...landmarks.leftSunshades]);
+  const moving = new Set([...fans,landmarks.rearBalcony,landmarks.rearCatwalk,catwalkFloor,...landmarks.maintenanceDoors,...landmarks.rearServiceWindows,...landmarks.rearUpperWindows,landmarks.rearLowerWindow,landmarks.frontDoor,landmarks.rearDoor,landmarks.leftDoor,...landmarks.frontWindows.map(w=>w.group),...landmarks.leftRearWindows,...landmarks.leftUpperWindows,...landmarks.leftLowerWindows,...landmarks.leftSunshades]);
   for(const assembly of [...Object.values(assemblies),...landmarks.leftUpperWindows,...landmarks.leftLowerWindows,...landmarks.leftSunshades,balcony,catwalk,catwalkFloor,...landmarks.maintenanceDoors,...landmarks.rearServiceWindows,...landmarks.rearUpperWindows,landmarks.rearLowerWindow]) {
     assembly.updateMatrixWorld(true);
     const inverse = assembly.matrixWorld.clone().invert();
