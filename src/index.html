@@ -25,6 +25,8 @@
     .drawer-top{display:flex;justify-content:flex-end;margin-bottom:24px}.drawer-top button{border-color:transparent}
     .controls{display:grid;gap:4px}.control{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;width:100%;padding:10px 12px;border:0;border-radius:5px;background:transparent;text-align:left}
     .control>span:first-child{min-width:0;overflow-wrap:anywhere}.control input{flex:none}
+    .control-row{position:relative;display:flex;align-items:center}.control-row .control{flex:1;min-width:0}.help{flex:none;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;background:var(--surface);font-size:12px}.tip{position:absolute;z-index:2;bottom:calc(100% - 2px);right:0;max-width:220px;padding:9px 11px;border:1px solid var(--line);border-radius:5px;background:var(--surface);box-shadow:0 4px 14px #0002;font-size:12px;line-height:1.4}
+    .help:focus-visible+.tip[hidden]{display:block!important}@media(hover:hover){.help:hover+.tip[hidden]{display:block!important}}
     .state{position:relative;width:30px;height:18px;flex:none;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
     .state::after{content:"";position:absolute;top:3px;left:3px;width:10px;height:10px;border-radius:50%;background:var(--line)}
     [aria-pressed=true] .state{background:var(--active);border-color:var(--active)}[aria-pressed=true] .state::after{left:15px;background:var(--surface)}
@@ -42,13 +44,13 @@
     <dialog id="settings" class="scene-ui" aria-label="Scene settings">
       <div class="drawer-top"><button id="menu-close" class="icon-button" type="button" aria-label="Close settings" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
       <div class="controls">
-        <button id="auto-orbit" class="control" type="button" aria-label="Auto orbit" aria-pressed="false"><span>Orbit</span><span class="state" aria-hidden="true"></span></button>
-        <button id="pause" class="control" type="button" aria-label="Pause motion" aria-pressed="true"><span>Motion</span><span class="state" aria-hidden="true"></span></button>
-        <button id="night" class="control" type="button" aria-label="Night mode" aria-pressed="false"><span>Night</span><span class="state" aria-hidden="true"></span></button>
-        <label class="control" for="background-color"><span>Background</span><input id="background-color" type="color" value="#f5f4ee"></label>
+        <div class="control-row"><button id="auto-orbit" class="control" type="button" aria-label="Auto orbit" aria-pressed="false"><span>Orbit</span><span class="state" aria-hidden="true"></span></button><button class="help" type="button" aria-label="About orbit" aria-expanded="false" aria-describedby="tip-orbit">?</button><span class="tip" id="tip-orbit" role="tooltip" hidden>Rotate around the building automatically. Drag or zoom to take control.</span></div>
+        <div class="control-row"><button id="pause" class="control" type="button" aria-label="Pause motion" aria-pressed="true"><span>Motion</span><span class="state" aria-hidden="true"></span></button><button class="help" type="button" aria-label="About motion" aria-expanded="false" aria-describedby="tip-motion">?</button><span class="tip" id="tip-motion" role="tooltip" hidden>Pause or resume the camera tour and AC fans.</span></div>
+        <div class="control-row"><button id="night" class="control" type="button" aria-label="Night mode" aria-pressed="false"><span>Night</span><span class="state" aria-hidden="true"></span></button><button class="help" type="button" aria-label="About night mode" aria-expanded="false" aria-describedby="tip-night">?</button><span class="tip" id="tip-night" role="tooltip" hidden>Switch between daylight and the illuminated night scene.</span></div>
+        <div class="control-row"><label class="control" for="background-color"><span>Background</span><input id="background-color" type="color" value="#f5f4ee"></label><button class="help" type="button" aria-label="About background" aria-expanded="false" aria-describedby="tip-background">?</button><span class="tip" id="tip-background" role="tooltip" hidden>Choose the scene background color. Day and night colors are remembered separately during this visit.</span></div>
         <div class="separator" role="separator"></div>
-        <button id="reset" class="control" type="button" aria-label="Reset view">Reset</button>
-        <button id="fullscreen" class="control" type="button" aria-label="Fullscreen" aria-pressed="false">Fullscreen</button>
+        <div class="control-row"><button id="reset" class="control" type="button" aria-label="Reset view">Reset</button><button class="help" type="button" aria-label="About reset" aria-expanded="false" aria-describedby="tip-reset">?</button><span class="tip" id="tip-reset" role="tooltip" hidden>Return to the opening view and stop auto orbit.</span></div>
+        <div class="control-row"><button id="fullscreen" class="control" type="button" aria-label="Fullscreen" aria-pressed="false">Fullscreen</button><button class="help" type="button" aria-label="About fullscreen" aria-expanded="false" aria-describedby="tip-fullscreen">?</button><span class="tip" id="tip-fullscreen" role="tooltip" hidden>Expand the viewer to fill the screen. Use Escape or your browser controls to exit.</span></div>
       </div>
     </dialog>
     <div id="loading" role="status">Loading…</div>

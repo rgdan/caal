@@ -93,6 +93,15 @@ try {
   document.querySelector('#reset').addEventListener('click',()=>{setAutoOrbit(false);orbit.reset();});
   const menuButton=document.querySelector('#menu-toggle');
   const settings=document.querySelector('#settings');
+  const helpButtons=[...settings.querySelectorAll('.help')];
+  function closeTips() {
+    for(const button of helpButtons){button.setAttribute('aria-expanded','false');document.getElementById(button.getAttribute('aria-describedby')).hidden=true;}
+  }
+  for(const button of helpButtons)button.addEventListener('click',()=>{
+    const open=button.getAttribute('aria-expanded')!=='true';closeTips();
+    button.setAttribute('aria-expanded',String(open));document.getElementById(button.getAttribute('aria-describedby')).hidden=!open;
+  });
+  settings.addEventListener('click',event=>{if(!event.target.closest('.help'))closeTips();});
   function closeSettings(instant=false) { settings.classList.toggle('instant',instant);settings.close(); }
   menuButton.addEventListener('click',event=>{
     settings.classList.toggle('instant',event.detail===0);
@@ -100,13 +109,13 @@ try {
   });
   document.querySelector('#menu-close').addEventListener('click',event=>closeSettings(event.detail===0));
   settings.addEventListener('cancel',()=>settings.classList.add('instant'));
-  settings.addEventListener('close',()=>menuButton.setAttribute('aria-expanded','false'));
+  settings.addEventListener('close',()=>{closeTips();menuButton.setAttribute('aria-expanded','false');});
   settings.addEventListener('click',event=>{
     const bounds=settings.getBoundingClientRect();
     if(event.target===settings&&(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom))closeSettings();
   });
   const fullscreenButton=document.querySelector('#fullscreen');
-  fullscreenButton.hidden=!document.fullscreenEnabled;
+  fullscreenButton.parentElement.hidden=!document.fullscreenEnabled;
   fullscreenButton.addEventListener('click',async()=>{
     try {
       if(document.fullscreenElement)await document.exitFullscreen();

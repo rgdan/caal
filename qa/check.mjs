@@ -277,6 +277,11 @@ try {
     assert.equal(await page.locator('#menu-toggle').getAttribute('aria-expanded'),'false','Escape closes settings');
     assert.equal(await page.evaluate(()=>document.activeElement.id),'menu-toggle','Closing settings restores focus');
     await page.getByRole('button',{name:'Open settings'}).click();
+    await page.getByRole('button',{name:'About orbit'}).click();
+    assert.equal(await page.locator('#tip-orbit').isVisible(),true,'Help opens on click');
+    await page.getByRole('button',{name:'About night mode'}).click();
+    assert.equal(await page.locator('#tip-night').isVisible(),true,'Another help message opens');
+    assert.equal(await page.locator('#tip-orbit').isVisible(),false,'Opening another help message closes the previous one');
     await page.getByRole('button',{name:'Reset view'}).click();
     assert.deepEqual(await page.evaluate(()=>window.__diorama.camera.position.toArray()),metrics.camera,'Reset restores hero');
     await page.getByRole('button',{name:'Pause motion'}).click();assert.equal(await page.evaluate(()=>window.__diorama.playing),false);
@@ -285,7 +290,7 @@ try {
     const background=page.locator('#background-color');
     await background.evaluate(input=>{input.value='#dce6e4';input.dispatchEvent(new Event('input',{bubbles:true}));});
     assert.equal(await page.locator('main').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(220, 230, 228)','Color picker changes the whole scene background');
-    await page.getByRole('button',{name:'Night mode'}).click();
+    await page.getByRole('button',{name:'Night mode',exact:true}).click();
     assert(await page.evaluate(()=>{
       const d=window.__diorama;
       return d.night&&d.nightLighting.effects.visible&&d.nightLighting.lights.length===16&&d.nightLighting.lights.every(l=>l.intensity>0&&!l.castShadow)&&
@@ -296,12 +301,12 @@ try {
     }),'Night lights illuminate walls and glass doors emit interior light');
     assert.equal(await background.inputValue(),'#111c2a','Night uses its own background color');
     await background.evaluate(input=>{input.value='#1b2133';input.dispatchEvent(new Event('input',{bubbles:true}));});
-    await page.getByRole('button',{name:'Night mode'}).click();
+    await page.getByRole('button',{name:'Night mode',exact:true}).click();
     assert.equal(await background.inputValue(),'#dce6e4','Returning to day restores the chosen color');
     assert(await page.evaluate(()=>!window.__diorama.nightLighting.effects.visible&&window.__diorama.landmarks.frontDoorGlass.every(g=>g.material.emissiveIntensity===0)),'Day mode switches off glow and fixture lights');
-    await page.getByRole('button',{name:'Night mode'}).click();
+    await page.getByRole('button',{name:'Night mode',exact:true}).click();
     assert.equal(await background.inputValue(),'#1b2133','Custom night color survives mode switches');
-    await page.getByRole('button',{name:'Night mode'}).click();
+    await page.getByRole('button',{name:'Night mode',exact:true}).click();
     if(await page.evaluate(()=>document.fullscreenEnabled)) {
       await page.getByRole('button',{name:'Fullscreen',exact:true}).click();
       await page.waitForFunction(()=>document.fullscreenElement!==null);
