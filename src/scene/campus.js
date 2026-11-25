@@ -420,7 +420,7 @@ export function createCampus(look) {
       mesh(assembly,merged,mat,0,0,0); geos.forEach(g=>g.dispose());
     }
   }
-  const nightLighting=createNightLighting({root,look,fixtures,glazing,materials:m});
+  const nightLighting=createNightLighting({root,look,fixtures,glazing,materials:m,signage:[landmarks.sign,landmarks.signDivider,...landmarks.signWords]});
   function evaluate(t) {
     fans.forEach((f,i)=>{f.rotation.z=t*2.6+i*.6;});
     root.updateMatrixWorld(true);

@@ -275,7 +275,9 @@ try {
     await page.getByRole('button',{name:'Night mode'}).click();
     assert(await page.evaluate(()=>{
       const d=window.__diorama;
-      return d.night&&d.nightLighting.effects.visible&&d.nightLighting.lights.length===16&&d.nightLighting.lights.every(l=>l.intensity>0&&!l.castShadow)&&d.landmarks.frontDoorGlass.every(g=>g.material.emissiveIntensity>0)&&d.landmarks.leftDoorGlass.material.emissiveIntensity>0;
+      return d.night&&d.nightLighting.effects.visible&&d.nightLighting.lights.length===16&&d.nightLighting.lights.every(l=>l.intensity>0&&!l.castShadow)&&
+        d.nightLighting.signLight.color.getHex()===0xffffff&&d.landmarks.sign.material.userData.outlineParameters.color.every(c=>c===1)&&
+        d.landmarks.frontDoorGlass.every(g=>g.material.emissiveIntensity>0)&&d.landmarks.leftDoorGlass.material.emissiveIntensity>0;
     }),'Night lights illuminate walls and glass doors emit interior light');
     assert.equal(await background.inputValue(),'#111c2a','Night uses its own background color');
     await background.evaluate(input=>{input.value='#1b2133';input.dispatchEvent(new Event('input',{bubbles:true}));});

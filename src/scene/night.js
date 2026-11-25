@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-export function createNightLighting({root,look,fixtures,glazing,materials}) {
+export function createNightLighting({root,look,fixtures,glazing,materials,signage}) {
   const effects=new THREE.Group();effects.name='night-lighting';effects.visible=false;root.add(effects);
   const pixels=new Uint8Array(32*32*4);
   for(let y=0;y<32;y++)for(let x=0;x<32;x++) {
@@ -29,12 +29,27 @@ export function createNightLighting({root,look,fixtures,glazing,materials}) {
     light.target.position.set(0,-1.65,-.05).applyMatrix4(frame);
     effects.add(light,light.target);lights.push(light);
   }
+  const signBounds=new THREE.Box3();
+  for(const part of signage)signBounds.union(new THREE.Box3().setFromObject(part));
+  const signMaterials=signage.map(part=>{
+    part.material=part.material.clone();
+    return {material:part.material,outline:{...part.material.userData.outlineParameters}};
+  });
+  const signSize=signBounds.getSize(new THREE.Vector3()),signCenter=signBounds.getCenter(new THREE.Vector3());
+  const signGlow=new THREE.Mesh(new THREE.PlaneGeometry(signSize.x+.65,signSize.y+.5),look.flat(0xffffff,{map:texture,transparent:true,opacity:.15,depthWrite:false,blending:THREE.AdditiveBlending}));
+  signGlow.position.set(signCenter.x,signCenter.y,signBounds.min.z-.01).applyMatrix4(inverse);
+  signGlow.raycast=()=>{};
+  const signLight=new THREE.SpotLight(0xffffff,.7,4,Math.PI/2.6,.9,2);
+  signLight.position.set(signCenter.x,signBounds.min.y-.22,signBounds.max.z+1).applyMatrix4(inverse);
+  signLight.target.position.set(signCenter.x,signCenter.y+.1,signBounds.min.z-.02).applyMatrix4(inverse);
+  effects.add(signGlow,signLight,signLight.target);
   function setNight(enabled) {
     effects.visible=enabled;
+    for(const {material,outline} of signMaterials)material.userData.outlineParameters={...outline,color:enabled?[1,1,1]:look.outlineColor,thickness:enabled?.0032:outline.thickness};
     for(const material of [materials.glass,materials.darkGlass]) {
       material.emissive.setHex(0xffcb82);material.emissiveIntensity=enabled?.42:0;
     }
     materials.cream.emissive.setHex(0xffd59a);materials.cream.emissiveIntensity=enabled?1.5:0;
   }
-  return {setNight,lights,glows,effects};
+  return {setNight,lights,glows,effects,signGlow,signLight};
 }

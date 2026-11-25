@@ -89,7 +89,7 @@ export function createStrokedToon(renderer, {
     return material;
   }
   return {
-    preset: 'stroked-toon', effect, ramp, toon, flat,
+    preset: 'stroked-toon', effect, ramp, toon, flat, outlineColor: inkColor.toArray(),
     // Use this instead of renderer.render / PixelPost.render, not after them.
     render(scene, camera) { effect.render(scene, camera); },
     // Re-create for a preset switch; restore previous renderer settings there.

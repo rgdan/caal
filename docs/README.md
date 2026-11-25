@@ -91,7 +91,8 @@ Fullscreen closes the drawer and hides the menu button. Exit with Escape or the
 browser’s native fullscreen control to restore it.
 
 Night mode dims the daylight, turns on warm spotlights at each wall fixture,
-and adds a restrained emissive glow to windows and glazed doors. The glow uses
+and adds a restrained emissive glow to windows and glazed doors. The TEC lettering
+has a separate white backlight; its daytime ink returns when night mode is off. The glow uses
 a shared procedural texture; fixture lights do not allocate shadow maps.
 `src/scene/night.js` builds these effects after the final geometry transforms.
 The background color picker updates the whole canvas surround, including
