@@ -82,6 +82,11 @@ try {
   });
   window.addEventListener('resize',fit);
   syncPause();fit();
+  if(new URLSearchParams(location.search).get('view')==='rear-service') {
+    const focus=new THREE.Vector3(-4.6,4.9,-8.4),offset=new THREE.Vector3(-9,-3,-23).normalize();
+    camera.position.copy(focus).addScaledVector(offset,Math.max(24,16/camera.aspect));
+    orbit.controls.target.copy(focus);orbit.controls.update();render();
+  }
   const initial = new URLSearchParams(location.search).get('t');
   if(initial !== null && Number.isFinite(Number(initial)))freeze(Number(initial));
   renderer.setAnimationLoop(ms=>{

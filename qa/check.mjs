@@ -39,20 +39,20 @@ try {
       }
       const leftWidth=new d.THREE.Box3().setFromObject(d.landmarks.leftBlock);
       if(leftWidth.max.x-leftWidth.min.x<4.1||d.landmarks.frontDoorGlass.length!==2)throw new Error('Widened left front and glass double entrance');
-      for(const x of [-.98,-.22]) {
+      for(const x of [-1.48,-.72]) {
         const hit=new d.THREE.Raycaster(new d.THREE.Vector3(x,1.6,7),new d.THREE.Vector3(0,0,-1)).intersectObject(d.root,true)[0];
         if(!d.landmarks.frontDoorGlass.includes(hit?.object))throw new Error('Double entrance glass obscured');
       }
       const frontageCorrect=frontage(),leftZ=d.landmarks.leftBlock.position.z;
       d.landmarks.leftBlock.position.z-=1.3;const injectedFlattenedFrontDetected=!frontage();d.landmarks.leftBlock.position.z=leftZ;d.root.updateMatrixWorld(true);
       function entryIsClear(){
-        const ray=new d.THREE.Raycaster(new d.THREE.Vector3(-.6,1.5,7),new d.THREE.Vector3(0,0,-1));
+        const ray=new d.THREE.Raycaster(new d.THREE.Vector3(-1.1,1.5,7),new d.THREE.Vector3(0,0,-1));
         const hit=ray.intersectObject(d.root,true)[0];
         for(let o=hit?.object;o;o=o.parent)if(o===d.landmarks.frontDoor)return true;
         return false;
       }
       const entranceClear=entryIsClear();
-      const blocker=new d.THREE.Mesh(new d.THREE.BoxGeometry(1.7,2.8,.2),new d.THREE.MeshBasicMaterial());blocker.position.set(-.6,1.7,5.2);d.root.add(blocker);d.root.updateMatrixWorld(true);
+      const blocker=new d.THREE.Mesh(new d.THREE.BoxGeometry(1.7,2.8,.2),new d.THREE.MeshBasicMaterial());blocker.position.set(-1.1,1.7,5.2);d.root.add(blocker);d.root.updateMatrixWorld(true);
       const injectedBlockedEntryDetected=!entryIsClear();blocker.removeFromParent();blocker.geometry.dispose();blocker.material.dispose();
       function frontDetails(){
         d.root.updateMatrixWorld(true);
@@ -73,8 +73,8 @@ try {
         const ray=new d.THREE.Raycaster(new d.THREE.Vector3(-8,1.6,1.45),new d.THREE.Vector3(1,0,0));
         const first=ray.intersectObject(d.root,true)[0];
         const gapOpen=[-2.1,-1.8].every(z=>[.6,1.8,3.3].every(y=>{
-          const hit=new d.THREE.Raycaster(new d.THREE.Vector3(-6.7,y,z),new d.THREE.Vector3(1,0,0)).intersectObject(d.root,true)[0];
-          return hit&&Math.abs(hit.point.x+5.6)<.03;
+          const hit=new d.THREE.Raycaster(new d.THREE.Vector3(-7.2,y,z),new d.THREE.Vector3(1,0,0)).intersectObject(d.root,true)[0];
+          return hit&&Math.abs(hit.point.x+6.1)<.03;
         }));
         return gapOpen&&rear.min.x< -5.9&&pier.min.x< -6.3&&pier.max.z-pier.min.z>1.3&&near.max.z-near.min.z>1.9&&
           Math.abs(rear.max.z+5.2)<.03&&Math.abs(pier.min.z+4.5)<.03&&Math.abs(near.max.z-.425)<.03&&Math.abs((pier.max.z-pier.min.z)-(near.max.z-near.min.z))<.02&&
@@ -87,20 +87,20 @@ try {
       if(shadeStart-new d.THREE.Box3().setFromObject(d.landmarks.leftRearWing).max.z<.1)throw new Error('Metal sunshade must clear the extruded pillar');
       for(const z of [-4.5,-2.5,0,1.8,3.3,3.6,4.5]) {
         const hit=new d.THREE.Raycaster(new d.THREE.Vector3(-8,7.6,z),new d.THREE.Vector3(1,0,0)).intersectObject(d.root,true)[0];
-        if(!hit||Math.abs(hit.point.x+5.6)>.015)throw new Error('Left upper wall and front blank corner must form one flush plane');
+        if(!hit||Math.abs(hit.point.x+6.1)>.015)throw new Error('Left upper wall and front blank corner must form one flush plane');
       }
       const cornerHits=[1.5,4].map(y=>new d.THREE.Raycaster(new d.THREE.Vector3(-8,y,2.2),new d.THREE.Vector3(1,0,0)).intersectObject(d.root,true)[0]?.point.x);
-      if(Math.abs(cornerHits[0]+5.6)>.03||Math.abs(cornerHits[1]+5.6)>.03)throw new Error('Door wall and upper corner must be flush');
+      if(Math.abs(cornerHits[0]+6.1)>.03||Math.abs(cornerHits[1]+6.1)>.03)throw new Error('Door wall and upper corner must be flush');
       for(const y of [3.3,3.66,4.2,8.6,9.2]) {
         const hit=new d.THREE.Raycaster(new d.THREE.Vector3(-8,y,-6.4),new d.THREE.Vector3(1,0,0)).intersectObject(d.root,true)[0];
-        if(!hit||Math.abs(hit.point.x+6.35)>.03)throw new Error('Extruded rear side pillar must be continuous through both floors');
+        if(!hit||Math.abs(hit.point.x+6.85)>.03)throw new Error('Extruded rear side pillar must be continuous through both floors');
       }
       const roofHeights=[-4,0,6].map(x=>new d.THREE.Raycaster(new d.THREE.Vector3(x,15,0),new d.THREE.Vector3(0,-1,0)).intersectObject(d.root,true)[0]?.point.y);
       if(roofHeights.some(y=>!Number.isFinite(y))||Math.max(...roofHeights)-Math.min(...roofHeights)>.08)throw new Error('Main roof must be one continuous plane');
       const restoredFill=new d.THREE.Mesh(new d.THREE.BoxGeometry(1.05,3.3,1.025),new d.THREE.MeshBasicMaterial());
-      restoredFill.position.set(-5.825,1.95,-2.0375);d.root.add(restoredFill);d.root.updateMatrixWorld(true);
+      restoredFill.position.set(-6.325,1.95,-2.0375);d.root.add(restoredFill);d.root.updateMatrixWorld(true);
       const injectedFlatLeftDetected=!leftDetails();restoredFill.removeFromParent();restoredFill.geometry.dispose();restoredFill.material.dispose();
-      for(const [x,z] of [[-6.39,-3.525],[-5.61,3.5]]) {
+      for(const [x,z] of [[-6.89,-3.525],[-6.11,3.5]]) {
         const hit=new d.THREE.Raycaster(new d.THREE.Vector3(x-1,3.2,z),new d.THREE.Vector3(1,0,0)).intersectObject(d.root,true)[0];
         if(hit?.object.material.color.getHex()!==0xe1d6a8)throw new Error('Left lights must align above their wall sections');
       }
@@ -118,39 +118,94 @@ try {
       }
       const boxOf=o=>new d.THREE.Box3().setFromObject(o);
       const rearBay=boxOf(d.landmarks.rearUpperBay),rearPier=boxOf(d.landmarks.rearLowerPier),rearTall=boxOf(d.landmarks.rearTallBlock),ground=boxOf(d.landmarks.groundFloor);
+      if(d.landmarks.rearRoofACs.length!==7)throw new Error('Rear rooftops require all seven marked AC units');
+      for(const [index,unit] of d.landmarks.rearRoofACs.entries()) {
+        const facing=new d.THREE.Vector3(0,0,1).transformDirection(unit.matrixWorld),position=unit.getWorldPosition(new d.THREE.Vector3()),roof=index<3?rearBay:rearTall;
+        if(index<5?facing.z>-.99:facing.x<.99)throw new Error('Rooftop AC units 1–5 must face forward and 6–7 must face left in the rear view');
+        if(position.x<roof.min.x||position.x>roof.max.x||position.z<roof.min.z||position.z>roof.max.z||position.y<roof.max.y+.4||position.y>roof.max.y+.5)throw new Error('AC units must sit on their marked office or taller-block rooftops');
+      }
+      const chimney=boxOf(d.landmarks.chimneyBody);
+      if(chimney.max.x-chimney.min.x<2.15||chimney.max.x-chimney.min.x>2.17||Math.abs(chimney.max.x-1.95)>.01||Math.abs(rearPier.max.x-rearPier.min.x-2.5)>.03||Math.abs(rearBay.max.x-rearBay.min.x-4.5)>.03)throw new Error('Chimney and rear offices must widen toward the service side while the opposite edges stay fixed');
+      for(const glass of d.landmarks.frontDoorGlass) {
+        const bounds=boxOf(glass);
+        if(Math.abs(bounds.max.x-bounds.min.x-.69)>.01)throw new Error('Widening the structure must preserve door panel sizes');
+      }
       const rearDoorPoint=d.landmarks.rearDoor.getWorldPosition(new d.THREE.Vector3()).toArray();
       const rearRay=new d.THREE.Raycaster(new d.THREE.Vector3(2.63,1.55,-12),new d.THREE.Vector3(0,0,1));
       const rearHit=rearRay.intersectObject(d.root,true)[0];
       let doorHit=false;for(let o=rearHit?.object;o;o=o.parent)if(o===d.landmarks.rearDoor)doorHit=true;
       if(!doorHit||ground.max.x-rearDoorPoint[0]-.51<3.0)throw new Error('Rear door requires the long blank wall from the right corner');
-      for(const [x,z] of [[5,-7.6],[3.7,-7.6],[1.5,-9.2],[-.4,-11.6],[-3,-11.6],[-3.7,-11.6]]) {
-        const hit=new d.THREE.Raycaster(new d.THREE.Vector3(x,1.2,-12),new d.THREE.Vector3(0,0,1)).intersectObject(d.root,true)[0];
+      for(const [x,z] of [[5,-7.6],[3.7,-7.6],[1.5,-10.1],[-.9,-12.5],[-3.5,-12.5],[-4.2,-12.5]]) {
+        const hit=new d.THREE.Raycaster(new d.THREE.Vector3(x,1.2,-14),new d.THREE.Vector3(0,0,1)).intersectObject(d.root,true)[0];
         if(!hit||Math.abs(hit.point.z-z)>.15)throw new Error('Rear footprint differs from traced stepped plan');
       }
       const rearPlan=[[ground.max.x,-6.8],[ground.max.x,ground.min.z],[rearPier.max.x,ground.min.z],[rearPier.max.x,rearPier.min.z],[rearPier.min.x,rearPier.min.z],[rearTall.max.x,rearTall.min.z],[rearTall.min.x,rearTall.min.z],[rearTall.min.x,ground.min.z],[ground.min.x,ground.min.z],[ground.min.x,-6.8]];
-      if(Math.abs(rearTall.min.x+3.8)>.03||Math.abs(rearTall.max.y-8.305)>.03||d.landmarks.rearStep||Math.abs(rearPier.max.x-2.1)>.03||Math.abs(rearTall.max.x-rearPier.min.x)>.03)throw new Error('Shortened rear box must pull outer edge inward and keep its adjoining edge fixed');
-      const balconySlab=boxOf(d.landmarks.rearBalconySlab),balcony=boxOf(d.landmarks.rearBalcony);
-      if(Math.abs(balconySlab.max.y-3.75)>.02||Math.abs(balconySlab.max.x-rearTall.min.x)>.03||Math.abs(balconySlab.max.z-ground.min.z)>.03||balcony.max.y<4.8)throw new Error('Rear balcony slab must join rear block and side wall, with raised metal railings');
-      const balconyDoorHit=new d.THREE.Raycaster(new d.THREE.Vector3(-5,4.9,-8.14),new d.THREE.Vector3(1,0,0)).intersectObject(d.root,true)[0];
-      let balconyDoorVisible=false;for(let o=balconyDoorHit?.object;o;o=o.parent)if(o===d.landmarks.balconyDoor)balconyDoorVisible=true;
-      if(!balconyDoorVisible||balconyDoorHit.object.material.color.getHexString()!=='34465b'||Math.abs(balconySlab.min.x+6.35)>.03)throw new Error('Balcony needs an unobstructed solid blue door and outer edge aligned to side wall');
-      const doorBounds=boxOf(d.landmarks.balconyDoor);
-      if(Math.abs(rearTall.min.z+11.6)>.03||Math.abs(doorBounds.max.z-ground.min.z)>.04||Math.abs(doorBounds.min.y-balconySlab.max.y)>.02||d.landmarks.balconyDoor.children.some(o=>o.isMesh&&o.material===d.landmarks.rearBalconySlab.material))throw new Error('Extended rear block needs door against adjoining wall with no raised doorstep');
-      const rails=d.landmarks.rearBalcony.children.filter(o=>o.isMesh&&o.geometry.type==='CylinderGeometry');
-      if(!rails.length||rails.some(o=>o.material.color.getHexString()!=='b7c4c5'))throw new Error('Balcony rails must be light gray metal');
+      if(Math.abs(rearTall.min.x+4.3)>.03||Math.abs(rearTall.max.y-7.655)>.03||Math.abs(rearTall.min.y-.305)>.03||Math.abs(rearBay.min.y-3.65)>.03||Math.abs(rearBay.max.y-7.3)>.03||Math.abs(rearTall.min.z+12.5)>.03||Math.abs(rearTall.max.z-ground.min.z)>.03||Math.abs(rearBay.min.z+9.5)>.03||Math.abs(rearPier.min.z+10.1)>.03||d.landmarks.rearStep||Math.abs(rearPier.max.x-2.1)>.03||Math.abs(rearTall.max.x-rearPier.min.x)>.03)throw new Error('Rear blocks must shorten from the top while retaining their lower edges and extended stepped footprint');
+      const upperWindows=d.landmarks.rearUpperWindows.map(boxOf).sort((a,b)=>a.min.x-b.min.x),lowerWindow=boxOf(d.landmarks.rearLowerWindow);
+      if(Math.abs((upperWindows[0].min.x-rearBay.min.x)-(rearBay.max.x-upperWindows[1].max.x))>.01||Math.abs((lowerWindow.min.x-rearPier.min.x)-(rearPier.max.x-lowerWindow.max.x))>.01)throw new Error('Office windows must have balanced side margins within their wall faces');
+      for(const [window,face] of [[upperWindows[0],rearBay],[upperWindows[1],rearBay],[lowerWindow,rearPier]]) {
+        if(Math.abs((window.min.y-face.min.y)-(face.max.y-window.max.y))>.01)throw new Error('Office windows must have equal margins above and below their frames');
+        if(Math.abs(window.max.x-window.min.x-.85)>.01||Math.abs(window.max.y-window.min.y-2.32)>.01)throw new Error('All three office windows must have identical frame and sill dimensions');
+      }
+      const balconySlab=boxOf(d.landmarks.rearBalconySlab);
+      if(Math.abs(balconySlab.max.y-3.75)>.02||Math.abs(balconySlab.max.x-rearTall.min.x)>.03||Math.abs(balconySlab.max.z-ground.min.z)>.03||Math.abs(balconySlab.max.z-balconySlab.min.z-1.55)>.03)throw new Error('Rear balcony must be enlarged to 1.55 metres and meet both walls');
+      if(d.landmarks.balconyDoor||d.landmarks.maintenanceDoors.length!==4||d.landmarks.rearServiceWindows.length!==2)throw new Error('Maintenance corner requires paired louvers, adjoining blue side doors and two side windows');
+      for(const y of [1.58,5.02]) {
+        const hit=new d.THREE.Raycaster(new d.THREE.Vector3(-5.35,y,-10),new d.THREE.Vector3(0,0,1)).intersectObject(d.root,true)[0];
+        let doorVisible=false;for(let o=hit?.object;o;o=o.parent)if(d.landmarks.maintenanceDoors.includes(o))doorVisible=true;
+        if(!doorVisible||hit.object.material.color.getHexString()!=='e9e9df')throw new Error('Paired white maintenance louvers must face onto balcony and ground landing');
+      }
+      for(const index of [1,3]) {
+        const sideDoor=d.landmarks.maintenanceDoors[index],bounds=boxOf(sideDoor),center=sideDoor.getWorldPosition(new d.THREE.Vector3());
+        const hit=new d.THREE.Raycaster(new d.THREE.Vector3(-5,center.y,center.z),new d.THREE.Vector3(1,0,0)).intersectObject(d.root,true)[0];
+        let doorVisible=false;for(let o=hit?.object;o;o=o.parent)if(o===sideDoor)doorVisible=true;
+        if(!doorVisible||hit.object.material.color.getHexString()!=='34465b'||Math.abs(center.x-(rearTall.min.x-.025))>.005||Math.abs(bounds.max.z+7.76)>.01||Math.abs(bounds.max.z-bounds.min.z-1.02)>.01)throw new Error('Single blue side doors must sit flush against projecting block and adjoin louvered wall');
+        if(sideDoor.children.some(o=>o.material.color.getHexString()==='d5d0bb'))throw new Error('Side doors must open directly onto balcony or ground without raised steps');
+      }
+      for(const y of [1.96,6.12]) {
+        const hit=new d.THREE.Raycaster(new d.THREE.Vector3(-5,y,-11.6),new d.THREE.Vector3(1,0,0)).intersectObject(d.root,true)[0];
+        let windowVisible=false;for(let o=hit?.object;o;o=o.parent)if(d.landmarks.rearServiceWindows.includes(o))windowVisible=true;
+        if(!windowVisible||hit.object.material.color.getHexString()!=='344b53')throw new Error('Rear tall windows need exposed dark recessed panes on the projecting block side');
+      }
+      const sideWindows=d.landmarks.rearServiceWindows.map(boxOf).sort((a,b)=>a.min.y-b.min.y),sideWindowGap=sideWindows[1].min.y-sideWindows[0].max.y;
+      if(sideWindowGap<.25||sideWindowGap>.5||sideWindows.some(b=>(b.max.y-b.min.y)/(b.max.z-b.min.z)<4.1)||rearTall.max.y-sideWindows[1].max.y<.6)throw new Error('Rear side windows must be tall and narrow, closely stacked, with clearance below the coping');
+      const returnWindowHit=new d.THREE.Raycaster(new d.THREE.Vector3(-2.85,1.96,-14),new d.THREE.Vector3(0,0,1)).intersectObject(d.root,true)[0];
+      if(returnWindowHit?.object!==d.landmarks.rearTallBlock)throw new Error('Window 1 must be removed from the rear return');
+      const catwalk=boxOf(d.landmarks.rearCatwalk),catwalkFloor=boxOf(d.landmarks.rearCatwalkFloor),rearCap=boxOf(d.landmarks.rearTallCap);
+      if(d.landmarks.rearCatwalkSlab||Math.abs(catwalkFloor.max.y-rearCap.max.y)>.01||Math.abs(catwalk.max.y-catwalkFloor.max.y-1.09)>.03||catwalkFloor.max.z-catwalkFloor.min.z<2.35||catwalkFloor.max.z-catwalkFloor.min.z>2.46)throw new Error('Open upper platform must stay level with shortened block coping and retain its tall railings');
+      for(const [x,solid] of [[-4.925,false],[-5,true]]) {
+        const hit=new d.THREE.Raycaster(new d.THREE.Vector3(x,9,-9.895),new d.THREE.Vector3(0,-1,0)).intersectObject(d.landmarks.rearCatwalkFloor,true)[0];
+        if(Boolean(hit)!==solid)throw new Error('Upper platform needs visible grating bars and open gaps without a solid base plate');
+      }
+      if(boxOf(d.landmarks.rearServiceBeam).min.y<6.5||d.landmarks.rearBalcony.children.filter(o=>o.isMesh&&o.geometry.type==='CylinderGeometry').some(o=>o.material.color.getHexString()!=='b7c4c5'))throw new Error('Maintenance corner needs concrete beam above doors and gray balcony rails');
+      const ledge=boxOf(d.landmarks.rearServiceBeam);
+      if(Math.abs(ledge.max.y-ledge.min.y-.24)>.01||Math.abs(ledge.min.x-balconySlab.min.x)>.01||Math.abs(ledge.min.z-(balconySlab.min.z-.12))>.01||Math.abs(catwalkFloor.min.y-ledge.max.y-.05)>.01)throw new Error('Concrete rim must follow the balcony edge just below the upper platform');
+      for(const [x,z,solid] of [[-4.7,-9.15,true],[-6.73,-8.5,true],[-5.8,-8.4,false]]) {
+        const hit=new d.THREE.Raycaster(new d.THREE.Vector3(x,8,z),new d.THREE.Vector3(0,-1,0)).intersectObject(d.landmarks.rearServiceBeam,true)[0];
+        if(Boolean(hit)!==solid)throw new Error('Concrete overhang must be an open L-shaped rim, with no slab across its middle');
+      }
+      const belowRimHit=new d.THREE.Raycaster(new d.THREE.Vector3(-8,6.7,-7.5),new d.THREE.Vector3(1,0,0)).intersectObject(d.root,true)[0];
+      if(!belowRimHit||Math.abs(belowRimHit.point.x+6.85)>.01)throw new Error('Unwanted hanging block remains below the concrete rim');
+      const removedBarHit=new d.THREE.Raycaster(new d.THREE.Vector3(-6.53,8.52,-9),new d.THREE.Vector3(0,0,1)).intersectObject(d.root,true)[0];
+      if(removedBarHit?.object!==d.landmarks.rearServiceWall)throw new Error('Unwanted vertical strip remains beside upper catwalk');
+      for(const x of [-6.4,-5.8,-5.1,-4.45,-4.1,-1.5,6.8])for(const y of [9.7]) {
+        const hit=new d.THREE.Raycaster(new d.THREE.Vector3(x,y,-10),new d.THREE.Vector3(0,0,1)).intersectObject(d.root,true)[0];
+        if(hit?.object!==d.landmarks.rearServiceWall||Math.abs(hit.point.z+7.7)>.005)throw new Error('Rear wall must be continuous up to the roof, without overlapping seams');
+      }
       const roofHit=(x,z)=>new d.THREE.Raycaster(new d.THREE.Vector3(x,15,z),new d.THREE.Vector3(0,-1,0)).intersectObject(d.landmarks.mainRoof,true)[0];
       const frontRoofY=roofHit(4,4).point.y,rearRoofY=roofHit(4,-7).point.y;
-      if(frontRoofY<8.8||frontRoofY>8.95||rearRoofY-frontRoofY<1.25)throw new Error('Steeper roof must raise rear while holding front eave height');
+      if(frontRoofY<8.8||frontRoofY>8.95||rearRoofY-frontRoofY<1.95)throw new Error('Steeper roof must raise rear while holding front eave height');
+      for(const x of [-5.6,-4.35])if(!roofHit(x,catwalkFloor.min.z)||roofHit(x,catwalkFloor.min.z).point.y-catwalk.max.y<1)throw new Error('Extended upper catwalk must remain covered by the rear roof overhang');
       if(!roofHit(4,4.1)||roofHit(4,4.4)||!roofHit(-3,4.1)||roofHit(-3,4.4))throw new Error('Roof requires only a small overhang at each front wall');
-      for(const [x,z] of [[-6.3,0],[7.95,0],[3,-8.3]]) {
+      for(const [x,z] of [[-7.3,0],[8.3,0],[3,-9.4]]) {
         const top=roofHit(x,z);
-        if(!top)throw new Error('Missing left, right or rear roof overhang');
+        if(!top)throw new Error('Missing enlarged side or rear roof overhang');
         const below=new d.THREE.Raycaster(new d.THREE.Vector3(x,top.point.y-.35,z),new d.THREE.Vector3(0,-1,0),0,.5);
         if(below.intersectObject(d.root,true).length)throw new Error('Overhang must remain clear below the slab, outside wall line');
       }
       if(rearDoorPoint[0]-.51-rearPier.max.x<0||rearDoorPoint[0]-.51-rearPier.max.x>.04)throw new Error('Rear door must abut adjoining block');
       if(rearTall.min.z>rearPier.min.z-.8||rearBay.max.x>4.65||Math.abs(rearBay.min.x-rearTall.max.x)>.03)throw new Error('Tall rear block projects farthest and upper bay touches its side after blank wall');
-      for(const [x,z] of [[6,-7.6],[3,-8.6]]) {
+      for(const [x,z] of [[6,-7.6],[3,-9.5]]) {
         const hit=new d.THREE.Raycaster(new d.THREE.Vector3(x,5,-12),new d.THREE.Vector3(0,0,1)).intersectObject(d.root,true)[0];
         if(!hit||Math.abs(hit.point.z-z)>.12)throw new Error('Upper bay overhang must start after blank return');
       }

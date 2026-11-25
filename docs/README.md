@@ -52,10 +52,26 @@ animated fans and geometry landmarks remain available for inspection.
 - **+X** faces the long window elevation; **−X** is the service elevation.
 - Front, right, tower, and rear groups have a `+1.7` X offset. Their mesh
   coordinates are local; the service group uses world-aligned coordinates.
+- Before batching, a 0.5-unit width insertion through authored X `0.1` to
+  `1.95` widens the chimney and rear offices toward **−X**, rightward in the
+  rear view. Adjoining walls and roof extend with them; doors, windows and
+  fittings retain their dimensions.
+- Seven AC units sit across the rear roofs: three on the office roof and four
+  on the taller block. Units 1–5 face **−Z**; units 6–7 face **+X**, leftward
+  in the rear view.
 - The main roof is one sloped slab. Walls meet its underside, with open eaves
   on the sides and rear.
-- The rear block extends to Z `−11.6`. The balcony floor is Y `3.75`, with
-  light gray rails and a solid blue door adjoining the side wall.
+- The rear block extends to Z `−12.5` and reaches Y `7.655`; its adjoining
+  upper and lower volumes also project outward. The balcony floor is Y `3.75`,
+  with light gray rails on a 1.55-metre landing. Paired white louvers face the landing and ground level;
+  single blue doors sit flush against the block’s side. Narrow two-pane windows
+  with layered metal frames sit close together at Z `−11.6`, near the pipe
+  corner; the rear face is blank.
+  The office windows share the same frame and panes; the upper pair is spaced
+  symmetrically and the lower window is centered in its wall. A 2.4-metre open grated platform with blue-gray
+  rails sits level with the block’s coping, beneath the main roof overhang.
+  The concrete overhang follows the balcony’s two exposed edges as an open
+  L-shaped rim just below the grated platform.
 
 The scene intentionally omits surrounding trees, roads, the generator, and
 neighboring buildings. Reference photographs and annotations were supplied in
@@ -82,6 +98,7 @@ no animation dependency is needed.
 For debugging, `window.__diorama` exposes the scene, camera, controls, landmarks,
 `freeze(seconds)`, and `view(position, target)`. These support reproducible QA
 captures. `?t=0` freezes the viewer at a specific animation time.
+`?view=rear-service` opens the corrected maintenance corner from a low angle.
 
 ## Static hosting
 
