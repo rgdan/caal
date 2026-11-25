@@ -106,7 +106,7 @@ export function createCampus(look) {
   landmarks.leftBlock=box(front,m.wall,-5.225,4.25,4.55,4.15,7.9,1.5);
   box(front,m.trim,-5.225,8.26,4.55,4.3,.12,1.65,.015);
   landmarks.entryBackWall=box(front,m.wall,-2.3,4.25,3.9,1.7,7.9,.2);
-  windowAt(front,-2.3,5.9,4.035,.62,2.65);
+  awningWindow(front,-2.05,5.5,4.035);
   landmarks.frontWindows=[awningWindow(front,.7,5.5,4.025),awningWindow(front,.7,1.9,4.025)];
   function door(parent,x,y,z,angle=0) {
     const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=angle;parent.add(g);
