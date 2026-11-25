@@ -345,18 +345,25 @@ export function createCampus(look) {
 
   const site = [[-9,-13.2],[9.7,-13.2],[9.7,7],[-9,7]];
   shape(landscape,m.concrete,site,.30,.55);
-  function wallLamp(parent,x,y,z,angle=0) {
+  function wallLamp(parent,x,y,z,angle=0,tilt=0) {
     const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=angle;parent.add(g);
     fixedSize.add(g);
-    box(g,m.dark,0,0,.06,.35,.2,.18,.035);box(g,m.cream,0,-.025,.16,.26,.1,.015);
+    const fixture=new THREE.Group();fixture.rotation.x=tilt;g.add(fixture);
+    box(fixture,m.dark,0,0,.06,.35,.2,.18,.035);box(fixture,m.cream,0,-.025,.16,.26,.1,.015);
+    return g;
   }
   wallLamp(front,4.6,2.7,4.02);wallLamp(front,-4.8,2.7,5.32);wallLamp(tower,-.6,2.9,5.35);
   wallLamp(tower,.29,2.9,4.45,Math.PI/2);wallLamp(tower,-1.49,2.9,4.45,-Math.PI/2);
-  for(const z of [1.1,-.9,-3,-5.1,-6.8])wallLamp(right,4.85,3.35,z,Math.PI/2);
+  landmarks.rightElevationLights=[
+    wallLamp(right,6.35,3.35,1.72,Math.PI,.28),
+    ...[.075,-3.7,-7.12].map(z=>wallLamp(right,4.825,3.35,z,Math.PI/2,.28)),
+    wallLamp(rear,3.75,3.35,-7.735,Math.PI,.28),
+    wallLamp(rear,.425,3.35,-8.55,Math.PI/2,.28),
+  ];
   wallLamp(service,-5.61,3.2,3.5,-Math.PI/2);wallLamp(service,-6.39,3.2,-3.525,-Math.PI/2);
-  wallLamp(balcony,-3.845,3.62,-9.45,-Math.PI/2);
-  wallLamp(balcony,-5.14,2.95,-7.76,Math.PI);
-  wallLamp(rear,.93,3.45,-7.76,Math.PI);
+  wallLamp(rear,-1.575,3.35,-11.2,Math.PI/2,.28);
+  wallLamp(balcony,-3.845,3.62,-10.9,-Math.PI/2);
+  wallLamp(balcony,-5.14,3.15,-7.76,Math.PI);
 
   // Add width through the chimney and office strip while keeping openings and fittings their original size.
   const expandedX=x=>x>=1.95?x:x-.5*Math.min(1,(1.95-x)/1.85);

@@ -61,6 +61,9 @@ animated fans and geometry landmarks remain available for inspection.
   in the rear view.
 - The main roof is one sloped slab. Walls meet its underside, with open eaves
   on the sides and rear.
+- Six angled wall lights follow the annotated window elevation: one on the
+  stairwell return, three along the lower windows, one at the rear corner,
+  and one on the short return wall beside the rear door.
 - The rear block extends to Z `−12.5` and reaches Y `7.655`; its adjoining
   upper and lower volumes also project outward. The balcony floor is Y `3.75`,
   with light gray rails on a 1.55-metre landing. Paired white louvers face the landing and ground level;

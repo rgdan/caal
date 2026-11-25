@@ -104,6 +104,24 @@ try {
         const hit=new d.THREE.Raycaster(new d.THREE.Vector3(x-1,3.2,z),new d.THREE.Vector3(1,0,0)).intersectObject(d.root,true)[0];
         if(hit?.object.material.color.getHex()!==0xe1d6a8)throw new Error('Left lights must align above their wall sections');
       }
+      const elevationLights=d.landmarks.rightElevationLights;
+      if(elevationLights.length!==6)throw new Error('Window elevation requires the six marked lights');
+      for(const lamp of elevationLights) {
+        const normal=new d.THREE.Vector3(0,0,1).transformDirection(lamp.matrixWorld),origin=lamp.getWorldPosition(new d.THREE.Vector3()).addScaledVector(normal,.8);
+        origin.y-=.07;
+        const hit=new d.THREE.Raycaster(origin,normal.negate()).intersectObject(d.root,true)[0];
+        if(hit?.object.material.color.getHex()!==0xe1d6a8)throw new Error('Marked lights must face outward and remain visible on their wall faces');
+      }
+      const row=elevationLights.slice(1,4).map(l=>l.getWorldPosition(new d.THREE.Vector3()));
+      if(!row.every(p=>Math.abs(p.x-6.525)<.01&&Math.abs(p.y-3.35)<.01)||row[0].z>=1||row[0].z<=-.85||row[1].z>=-2.75||row[1].z<=-4.65||row[2].z>=-6.9||row[2].z<=-7.5)throw new Error('Three lower-wall lights must sit between the marked windows and at the rear end');
+      for(const z of [1.1,-.9,-3,-5.1,-6.8]) {
+        const hit=new d.THREE.Raycaster(new d.THREE.Vector3(8,3.325,z),new d.THREE.Vector3(-1,0,0)).intersectObject(d.root,true)[0];
+        if(hit?.object.material.color.getHex()!==0xc7c6bc)throw new Error('Old five-light row must be removed');
+      }
+      for(const [point,direction] of [[[1,3.28,-11.2],[-1,0,0]],[[-5,3.595,-10.9],[1,0,0]],[[-5.64,3.125,-9],[0,0,1]]]) {
+        const hit=new d.THREE.Raycaster(new d.THREE.Vector3(...point),new d.THREE.Vector3(...direction)).intersectObject(d.root,true)[0];
+        if(hit?.object.material.color.getHex()!==0xe1d6a8)throw new Error('Rear and maintenance lights must occupy the marked walls with clearance above the doors');
+      }
       const riseRay=new d.THREE.Raycaster(new d.THREE.Vector3(-6.2,15,-6.4),new d.THREE.Vector3(0,-1,0));
       const roofTop=riseRay.intersectObject(d.landmarks.mainRoof,true)[0],pillarTop=riseRay.intersectObject(d.landmarks.leftRearRise,true)[0];
       if(!roofTop||!pillarTop||Math.abs(roofTop.point.y-pillarTop.point.y-.237)>.03)throw new Error('Extended left pillar must meet roof underside');
