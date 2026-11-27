@@ -8,8 +8,8 @@ Use Node.js 20+. Install the locked dependencies with `npm ci`,
 then run `npm run build` and `npm start`. The viewer is served on
 `http://127.0.0.1:4180/`. Changes need a rebuild and browser refresh.
 
-The build produces `dist/index.html`, `dist/app.js`, and the favicon and sharing
-image. These generated files are excluded from version control. The HTML includes
+The build produces `dist/index.html`, `dist/app.js`, `dist/styles.css`, and the
+favicon and sharing image. These generated files are excluded from version control. The HTML includes
 the relevant third-party notices.
 
 ## Check a change
@@ -26,6 +26,9 @@ On a Linux machine missing browser libraries, use
 `npx playwright-core install --with-deps chromium` instead. An existing browser
 can be selected with `CHROME_PATH=/absolute/path/to/chrome npm test`.
 
+`qa/check.mjs` starts the browser and collects the report; `geometry-checks.js`
+and `viewer-checks.js` contain the respective checks.
+
 The suite checks desktop and phone framing, geometry and facade relationships,
 door clearance, the balcony, keyboard-accessible menu controls, pause/reset, fullscreen, auto orbit, manual
 takeover, reduced motion, deterministic captures, and local-only loading. Reports
@@ -38,9 +41,16 @@ requests only run checks. The QA report is uploaded as a workflow artifact.
 
 ## Scene layout
 
-`createCampus()` in `src/scene/campus.js` authors the scene using shared box,
-beam, window, roof, and door helpers. Static meshes are merged by material;
-animated fans and geometry landmarks remain available for inspection.
+`createCampus()` in `src/scene/campus.js` assembles the building. The front,
+right, service, and rear modules hold their respective geometry;
+`components.js` supplies shared windows, doors, AC units, and geometry helpers.
+They share a plain context containing the materials, groups, fixtures, glazing,
+animated fans, fixed-size objects, and geometry landmarks.
+
+After the building sections are created, `layout.js` applies the building-wide
+transforms, aligns the office windows, and merges static meshes by material.
+The coordinates in the building modules are the original coordinates before
+these transforms. `night.js` then creates the lights and glow effects.
 
 - **+Z** faces the sign and front entrances; **−Z** is the rear.
 - **+X** faces the long window elevation; **−X** is the service elevation.
@@ -84,6 +94,12 @@ the project conversation; the originals are not included in this repository.
 All building geometry is authored here, with no downloaded models or textures.
 
 ## Camera and motion
+
+`src/main.js` starts the viewer. `src/viewer/viewer.js` owns rendering and
+animation state, `camera.js` frames the model, and `menu.js` connects the
+controls. `src/core/orbit.js` handles camera movement; `src/core/stroked-toon.js`
+creates the rendering materials and outlines. The markup and styles are in
+`src/index.html` and `src/styles.css`.
 
 The scene shows a single menu button. Its native dialog slides in from the left
 and contains the orbit, motion, night, background, reset and fullscreen controls.

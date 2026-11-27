@@ -47,12 +47,13 @@ Rebuild and refresh after editing the source. All generated files live in `dist/
 
 | Path | Purpose |
 | :--- | :--- |
-| [`src/scene/campus.js`](src/scene/campus.js) | Building geometry, materials, and fan animation |
-| [`src/main.js`](src/main.js) | Lighting, camera, auto orbit, and scene controls |
+| [`src/scene/`](src/scene/) | Building sections, shared components, and night lighting |
+| [`src/main.js`](src/main.js) | Viewer startup |
+| [`src/viewer/`](src/viewer/) | Scene rendering, camera framing, and menu controls |
 | [`src/core/`](src/core/) | Rendering and orbit helpers |
-| [`src/index.html`](src/index.html) | Viewer layout and accessible controls |
+| [`src/index.html`](src/index.html) and [`src/styles.css`](src/styles.css) | Viewer markup and styles |
 | [`docs/`](docs/README.md) | Building, testing, architecture, and static hosting |
-| [`qa/check.mjs`](qa/check.mjs) | Browser and geometry checks |
+| [`qa/`](qa/) | Browser, geometry, and viewer checks |
 
 Generated HTML, bundles, and test reports stay out of Git. The README gallery is kept separately in `docs/images/`.
 
