@@ -4,7 +4,7 @@
 
 Interactive 3D model of the TEC CAAL building.
 
-[View live](https://rgdan.github.io/caal/) · [Run locally](#run-locally) · [Controls](#take-a-look-around) · [Development](docs/README.md)
+[View live](https://rgdan.github.io/caal/) · [Run locally](#run-locally) · [Controls](#controls) · [Development](docs/README.md)
 
 ![A full orbit around the TEC CAAL model](docs/images/orbit.gif)
 
@@ -12,7 +12,7 @@ Interactive 3D model of the TEC CAAL building.
 
 </div>
 
-## Take a look around
+## Controls
 
 | Control | Action |
 | :--- | :--- |
