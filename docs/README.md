@@ -4,7 +4,7 @@
 
 ## Build and preview
 
-Use Node.js 20+ and Python 3. Install the locked dependencies with `npm ci`,
+Use Node.js 20+. Install the locked dependencies with `npm ci`,
 then run `npm run build` and `npm start`. The viewer is served on
 `http://127.0.0.1:4180/`. Changes need a rebuild and browser refresh.
 

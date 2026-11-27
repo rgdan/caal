@@ -38,7 +38,7 @@ Reduced-motion preferences also pause the fans on load.
 
 ## Run locally
 
-Requires **Node.js 20+** and **Python 3** for the local server.
+Requires **Node.js 20+**.
 
 ```sh
 npm ci
