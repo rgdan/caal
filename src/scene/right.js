@@ -1,7 +1,8 @@
+// Builds the right elevation and its windows.
+
 export function buildRight(context) {
   const { right, materials: m, landmarks, components } = context;
   const { box, windowAt } = components;
-  // Right side: five upper window groups above an inset lower floor.
   box(right, m.wall, 5.2, 2.08, 2.4, 0.82, 3.55, 2.8, 0.025);
   box(right, m.trim, 7.13, 7.7, 2.5, 0.1, 0.1, 3.0);
   box(right, m.trim, 6.33, 7.7, 1.0, 1.65, 0.1, 0.1);

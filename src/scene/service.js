@@ -1,3 +1,5 @@
+// Builds the service elevation, sunshades, equipment, and drainage pipes.
+
 import * as THREE from "three";
 
 export function buildService(context) {
@@ -12,7 +14,7 @@ export function buildService(context) {
     wallToRoof,
   } = context;
   const { box, beam, windowAt, ac } = components;
-  // One continuous wall keeps the enlarged piers and recessed bays free of internal seams.
+  // A continuous wall prevents seams between piers and recessed bays.
   box(service, m.wall, -5.46, 4.3, -0.875, 0.3, 8.0, 13.45);
   landmarks.leftRearWing = box(
     service,

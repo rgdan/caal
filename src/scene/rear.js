@@ -1,3 +1,5 @@
+// Builds the rear structures, balcony, doors, and rooftop equipment.
+
 import * as THREE from "three";
 
 export function buildRear(context) {

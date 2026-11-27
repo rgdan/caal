@@ -1,3 +1,5 @@
+// Builds the front facade, entrance, sign, and tower.
+
 import * as THREE from "three";
 import { FontLoader } from "three/addons/loaders/FontLoader.js";
 import { TextGeometry } from "three/addons/geometries/TextGeometry.js";

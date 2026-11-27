@@ -1,3 +1,5 @@
+// Applies building-wide coordinate transforms and merges static geometry.
+
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
@@ -5,7 +7,6 @@ export function finishBuilding(context, rearParts) {
   const { root, assemblies, landmarks, fixedSize, fans, components } = context;
   const { balcony, catwalk, catwalkFloor } = rearParts;
   const { mesh } = components;
-  // Widen the front and lengthen the side while keeping openings and fittings their original size.
   const expandedX = (x) =>
     x >= 1.95 ? x : x - 0.5 * Math.min(1, (1.95 - x) / 1.85);
   const extendedZ = (z) => (z < 4 ? 4 + (z - 4) * 1.2 : z);
@@ -41,7 +42,6 @@ export function finishBuilding(context, rearParts) {
   }
   expandBuilding(root);
   root.updateMatrixWorld(true);
-  // Center the office windows against the finished, widened wall faces.
   for (const [face, window, fraction] of [
     [landmarks.rearUpperBay, landmarks.rearUpperWindows[0], 0.25],
     [landmarks.rearUpperBay, landmarks.rearUpperWindows[1], 0.75],

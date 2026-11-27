@@ -1,3 +1,5 @@
+// Creates reusable geometry and building parts such as windows, doors, and AC units.
+
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 

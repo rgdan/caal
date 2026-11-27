@@ -1,3 +1,5 @@
+// Assembles the building, lighting, and animated parts into one scene.
+
 import * as THREE from "three";
 import { createNightLighting } from "./night.js";
 import { createComponents } from "./components.js";

@@ -1,3 +1,5 @@
+// Creates the nighttime lights, beams, and window and sign glow.
+
 import * as THREE from "three";
 
 export function createNightLighting({
