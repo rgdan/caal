@@ -1,0 +1,287 @@
+:root {
+  color-scheme: light;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+  --scene-background: #f5f4ee;
+  --surface: #fdfcf8;
+  --ink: #35443c;
+  --line: #7b857c;
+  --active: #315657;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  color: var(--ink);
+  background: var(--scene-background);
+}
+:root[data-night] {
+  color-scheme: dark;
+  --surface: #1b2532;
+  --ink: #edf0ed;
+  --line: #89968e;
+  --active: #9cbeb5;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  overscroll-behavior: none;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+}
+main {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--scene-background);
+}
+main:fullscreen .scene-ui {
+  display: none;
+}
+canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+canvas:focus-visible {
+  outline: 2px solid var(--active);
+  outline-offset: -5px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--active);
+  outline-offset: 3px;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+#menu-toggle {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  left: calc(16px + env(safe-area-inset-left));
+}
+dialog {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: min(260px, calc(100vw - 20px));
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  padding: calc(16px + env(safe-area-inset-top)) 16px
+    calc(20px + env(safe-area-inset-bottom))
+    calc(16px + env(safe-area-inset-left));
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  overflow: auto;
+  transform: translateX(-100%);
+  opacity: 0;
+  transition:
+    transform 240ms var(--ease-drawer),
+    opacity 180ms var(--ease-out),
+    display 240ms allow-discrete,
+    overlay 240ms allow-discrete;
+}
+dialog[open] {
+  transform: translateX(0);
+  opacity: 1;
+}
+dialog::backdrop {
+  background: transparent;
+}
+@starting-style {
+  dialog[open] {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+dialog.instant {
+  transition: none;
+}
+.drawer-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+.drawer-top button {
+  border-color: transparent;
+}
+.controls {
+  display: grid;
+  gap: 4px;
+}
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  text-align: left;
+}
+.control > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.control input {
+  flex: none;
+}
+.control-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.control-row .control {
+  flex: 1;
+  min-width: 0;
+}
+.help {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 12px;
+}
+.tip {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% - 2px);
+  right: 0;
+  max-width: 220px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px #0002;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.help:focus-visible + .tip[hidden] {
+  display: block !important;
+}
+@media (hover: hover) {
+  .help:hover + .tip[hidden] {
+    display: block !important;
+  }
+}
+.state {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.state::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+[aria-pressed="true"] .state {
+  background: var(--active);
+  border-color: var(--active);
+}
+[aria-pressed="true"] .state::after {
+  left: 15px;
+  background: var(--surface);
+}
+input[type="color"] {
+  width: 36px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.separator {
+  height: 1px;
+  margin: 12px;
+  background: var(--line);
+}
+button:active {
+  opacity: 0.7;
+}
+@media (hover: hover) and (pointer: fine) {
+  .control:hover,
+  .icon-button:hover {
+    background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+  }
+}
+#loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 25px;
+  text-align: center;
+  background: var(--scene-background);
+}
+#loading[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog {
+    transform: none;
+    transition:
+      opacity 120ms var(--ease-out),
+      display 120ms allow-discrete,
+      overlay 120ms allow-discrete;
+  }
+  @starting-style {
+    dialog[open] {
+      transform: none;
+      opacity: 0;
+    }
+  }
+}
