@@ -8,15 +8,9 @@ Use Node.js 20+. Install the locked dependencies with `npm ci`,
 then run `npm run build` and `npm start`. The viewer is served on
 `http://127.0.0.1:4180/`. Changes need a rebuild and browser refresh.
 
-The build produces two versions from the same `src/index.html` template:
-
-| Output | Use |
-| --- | --- |
-| `dist/index.html` + `dist/app.js` | Local preview or static hosting |
-| `dist/tec-caal.html` | A self-contained, offline viewer |
-
-Both outputs include the scene, Gentilis sign lettering, and relevant bundled notices.
-They are generated files and are excluded from version control.
+The build produces `dist/index.html`, `dist/app.js`, and the favicon and sharing
+image. These generated files are excluded from version control. The HTML includes
+the relevant third-party notices.
 
 ## Check a change
 
@@ -34,7 +28,7 @@ can be selected with `CHROME_PATH=/absolute/path/to/chrome npm test`.
 
 The suite checks desktop and phone framing, geometry and facade relationships,
 door clearance, the balcony, keyboard-accessible menu controls, pause/reset, fullscreen, auto orbit, manual
-takeover, reduced motion, deterministic captures, and offline loading. Reports
+takeover, reduced motion, deterministic captures, and local-only loading. Reports
 are written to `qa/report.json`. Screenshot comparisons run in memory; no
 screenshot directory is created.
 
@@ -131,8 +125,7 @@ paths intact. GitHub Pages and other static hosts can serve
 these files. In this repository, `.github/workflows/pages.yml` builds, tests,
 and deploys the site automatically after pushes to `main`. Pages uses GitHub
 Actions as its publishing source. The live viewer is
-[rgdan.github.io/caal](https://rgdan.github.io/caal/). Alternatively, share
-`dist/tec-caal.html` directly.
+[rgdan.github.io/caal](https://rgdan.github.io/caal/).
 
 ## Scope of validation
 

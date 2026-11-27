@@ -43,12 +43,6 @@ Open **[localhost:4180](http://127.0.0.1:4180/)** in a browser with WebGL 2 supp
 Rebuild and refresh after editing the source. All generated files live in `dist/`;
 `src/index.html` is the only HTML source template.
 
-### Standalone viewer
-
-The build also creates **`dist/tec-caal.html`**: a single, self-contained file
-that you can open directly or share. No server, external models, textures, or
-network requests are needed to view it.
-
 ## Inside the repository
 
 | Path | Purpose |
