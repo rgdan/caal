@@ -1,46 +1,225 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f5f4ee">
-  <meta name="description" content="Explore the TEC CAAL building in 3D. Rotate the model, inspect its details, and switch between day and night.">
-  <link rel="canonical" href="https://rgdan.github.io/caal/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://rgdan.github.io/caal/">
-  <meta property="og:title" content="TEC CAAL Building | Interactive 3D Model">
-  <meta property="og:description" content="Explore the TEC CAAL building in 3D. Rotate the model, inspect its details, and switch between day and night.">
-  <meta name="twitter:title" content="TEC CAAL Building | Interactive 3D Model">
-  <meta name="twitter:description" content="Explore the TEC CAAL building in 3D. Rotate the model, inspect its details, and switch between day and night.">
-  <meta property="og:image" content="https://rgdan.github.io/caal/social-preview.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Three-dimensional miniature of the TEC CAAL building">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://rgdan.github.io/caal/social-preview.png">
-  <meta name="twitter:image:alt" content="Three-dimensional miniature of the TEC CAAL building">
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <title>TEC CAAL Building | Interactive 3D Model</title>
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <main>
-    <canvas aria-label="Outlined 3D miniature of the TEC CAAL building. Drag to orbit, scroll or pinch to zoom."></canvas>
-    <button id="menu-toggle" class="icon-button scene-ui" type="button" aria-label="Open settings" aria-controls="settings" aria-expanded="false" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <dialog id="settings" class="scene-ui" aria-label="Scene settings">
-      <div class="drawer-top"><button id="menu-close" class="icon-button" type="button" aria-label="Close settings" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
-      <div class="controls">
-        <div class="control-row"><button id="auto-orbit" class="control" type="button" aria-label="Auto orbit" aria-pressed="false"><span>Orbit</span><span class="state" aria-hidden="true"></span></button><button class="help" type="button" aria-label="About orbit" aria-expanded="false" aria-describedby="tip-orbit">?</button><span class="tip" id="tip-orbit" role="tooltip" hidden>Rotate around the building automatically. Drag or zoom to take control.</span></div>
-        <div class="control-row"><button id="pause" class="control" type="button" aria-label="Pause motion" aria-pressed="true"><span>Motion</span><span class="state" aria-hidden="true"></span></button><button class="help" type="button" aria-label="About motion" aria-expanded="false" aria-describedby="tip-motion">?</button><span class="tip" id="tip-motion" role="tooltip" hidden>Pause or resume the camera tour and AC fans.</span></div>
-        <div class="control-row"><button id="night" class="control" type="button" aria-label="Night mode" aria-pressed="false"><span>Night</span><span class="state" aria-hidden="true"></span></button><button class="help" type="button" aria-label="About night mode" aria-expanded="false" aria-describedby="tip-night">?</button><span class="tip" id="tip-night" role="tooltip" hidden>Switch between daylight and the illuminated night scene.</span></div>
-        <div class="control-row"><label class="control" for="background-color"><span>Background</span><input id="background-color" type="color" value="#f5f4ee"></label><button class="help" type="button" aria-label="About background" aria-expanded="false" aria-describedby="tip-background">?</button><span class="tip" id="tip-background" role="tooltip" hidden>Choose the scene background color. Day and night colors are remembered separately during this visit.</span></div>
-        <div class="separator" role="separator"></div>
-        <div class="control-row"><button id="reset" class="control" type="button" aria-label="Reset view">Reset</button><button class="help" type="button" aria-label="About reset" aria-expanded="false" aria-describedby="tip-reset">?</button><span class="tip" id="tip-reset" role="tooltip" hidden>Return to the opening view and stop auto orbit.</span></div>
-        <div class="control-row"><button id="fullscreen" class="control" type="button" aria-label="Fullscreen" aria-pressed="false">Fullscreen</button><button class="help" type="button" aria-label="About fullscreen" aria-expanded="false" aria-describedby="tip-fullscreen">?</button><span class="tip" id="tip-fullscreen" role="tooltip" hidden>Expand the viewer to fill the screen. Use Escape or your browser controls to exit.</span></div>
-      </div>
-    </dialog>
-    <div id="loading" role="status">Loading…</div>
-  </main>
-  <!-- APP -->
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f5f4ee" />
+    <meta
+      name="description"
+      content="Explore the TEC CAAL building in 3D. Rotate the model, inspect its details, and switch between day and night."
+    />
+    <link rel="canonical" href="https://rgdan.github.io/caal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rgdan.github.io/caal/" />
+    <meta
+      property="og:title"
+      content="TEC CAAL Building | Interactive 3D Model"
+    />
+    <meta
+      property="og:description"
+      content="Explore the TEC CAAL building in 3D. Rotate the model, inspect its details, and switch between day and night."
+    />
+    <meta
+      name="twitter:title"
+      content="TEC CAAL Building | Interactive 3D Model"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore the TEC CAAL building in 3D. Rotate the model, inspect its details, and switch between day and night."
+    />
+    <meta
+      property="og:image"
+      content="https://rgdan.github.io/caal/social-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Three-dimensional miniature of the TEC CAAL building"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://rgdan.github.io/caal/social-preview.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Three-dimensional miniature of the TEC CAAL building"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>TEC CAAL Building | Interactive 3D Model</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <canvas
+        aria-label="Outlined 3D miniature of the TEC CAAL building. Drag to orbit, scroll or pinch to zoom."
+      ></canvas>
+      <button
+        id="menu-toggle"
+        class="icon-button scene-ui"
+        type="button"
+        aria-label="Open settings"
+        aria-controls="settings"
+        aria-expanded="false"
+        title="Settings"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <dialog id="settings" class="scene-ui" aria-label="Scene settings">
+        <div class="drawer-top">
+          <button
+            id="menu-close"
+            class="icon-button"
+            type="button"
+            aria-label="Close settings"
+            title="Close"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
+        <div class="controls">
+          <div class="control-row">
+            <button
+              id="auto-orbit"
+              class="control"
+              type="button"
+              aria-label="Auto orbit"
+              aria-pressed="false"
+            >
+              <span>Orbit</span
+              ><span class="state" aria-hidden="true"></span></button
+            ><button
+              class="help"
+              type="button"
+              aria-label="About orbit"
+              aria-expanded="false"
+              aria-describedby="tip-orbit"
+            >
+              ?</button
+            ><span class="tip" id="tip-orbit" role="tooltip" hidden
+              >Rotate around the building automatically. Drag or zoom to take
+              control.</span
+            >
+          </div>
+          <div class="control-row">
+            <button
+              id="pause"
+              class="control"
+              type="button"
+              aria-label="Pause motion"
+              aria-pressed="true"
+            >
+              <span>Motion</span
+              ><span class="state" aria-hidden="true"></span></button
+            ><button
+              class="help"
+              type="button"
+              aria-label="About motion"
+              aria-expanded="false"
+              aria-describedby="tip-motion"
+            >
+              ?</button
+            ><span class="tip" id="tip-motion" role="tooltip" hidden
+              >Pause or resume the camera tour and AC fans.</span
+            >
+          </div>
+          <div class="control-row">
+            <button
+              id="night"
+              class="control"
+              type="button"
+              aria-label="Night mode"
+              aria-pressed="false"
+            >
+              <span>Night</span
+              ><span class="state" aria-hidden="true"></span></button
+            ><button
+              class="help"
+              type="button"
+              aria-label="About night mode"
+              aria-expanded="false"
+              aria-describedby="tip-night"
+            >
+              ?</button
+            ><span class="tip" id="tip-night" role="tooltip" hidden
+              >Switch between daylight and the illuminated night scene.</span
+            >
+          </div>
+          <div class="control-row">
+            <label class="control" for="background-color"
+              ><span>Background</span
+              ><input
+                id="background-color"
+                type="color"
+                value="#f5f4ee" /></label
+            ><button
+              class="help"
+              type="button"
+              aria-label="About background"
+              aria-expanded="false"
+              aria-describedby="tip-background"
+            >
+              ?</button
+            ><span class="tip" id="tip-background" role="tooltip" hidden
+              >Choose the scene background color. Day and night colors are
+              remembered separately during this visit.</span
+            >
+          </div>
+          <div class="separator" role="separator"></div>
+          <div class="control-row">
+            <button
+              id="reset"
+              class="control"
+              type="button"
+              aria-label="Reset view"
+            >
+              Reset</button
+            ><button
+              class="help"
+              type="button"
+              aria-label="About reset"
+              aria-expanded="false"
+              aria-describedby="tip-reset"
+            >
+              ?</button
+            ><span class="tip" id="tip-reset" role="tooltip" hidden
+              >Return to the opening view and stop auto orbit.</span
+            >
+          </div>
+          <div class="control-row">
+            <button
+              id="fullscreen"
+              class="control"
+              type="button"
+              aria-label="Fullscreen"
+              aria-pressed="false"
+            >
+              Fullscreen</button
+            ><button
+              class="help"
+              type="button"
+              aria-label="About fullscreen"
+              aria-expanded="false"
+              aria-describedby="tip-fullscreen"
+            >
+              ?</button
+            ><span class="tip" id="tip-fullscreen" role="tooltip" hidden
+              >Expand the viewer to fill the screen. Use Escape or your browser
+              controls to exit.</span
+            >
+          </div>
+        </div>
+      </dialog>
+      <div id="loading" role="status">Loading…</div>
+    </main>
+    <!-- APP -->
+  </body>
 </html>
