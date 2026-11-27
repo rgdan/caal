@@ -2,10 +2,7 @@
 
 # TEC CAAL
 
-**A small building. Every side worth exploring.**
-
-An interactive architectural miniature with soft toon shading, crisp outlines,
-and geometry authored by hand in Three.js.
+Interactive 3D model of the TEC CAAL building.
 
 [View live](https://rgdan.github.io/caal/) · [Run locally](#run-locally) · [Controls](#take-a-look-around) · [Development](docs/README.md)
 
@@ -62,7 +59,7 @@ network requests are needed to view it.
 | :--- | :--- |
 | [`src/scene/campus.js`](src/scene/campus.js) | Building geometry, materials, and fan animation |
 | [`src/main.js`](src/main.js) | Lighting, camera, auto orbit, and scene controls |
-| [`src/core/`](src/core/) | Toon rendering and orbit helpers |
+| [`src/core/`](src/core/) | Rendering and orbit helpers |
 | [`src/index.html`](src/index.html) | Viewer layout and accessible controls |
 | [`docs/`](docs/README.md) | Building, testing, architecture, and static hosting |
 | [`qa/check.mjs`](qa/check.mjs) | Browser and geometry checks |
