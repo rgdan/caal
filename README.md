@@ -14,10 +14,6 @@ Interactive 3D model of the TEC CAAL building.
 
 ## Take a look around
 
-Orbit the building, inspect the lattice sunshades and service equipment, or step
-around to the rear balcony. **Auto orbit** gives you a slow, continuous tour;
-interacting with the scene puts you back in control.
-
 | Control | Action |
 | :--- | :--- |
 | Drag | Orbit the building |
