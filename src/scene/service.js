@@ -32,10 +32,10 @@ export function buildService(context) {
     m.wall,
     -5.975,
     2.15,
-    -2.65,
+    -2.25,
     1.35,
     3.7,
-    2.2,
+    2.1,
     0.025,
   );
   landmarks.leftFrontPier = box(
@@ -43,15 +43,15 @@ export function buildService(context) {
     m.wall,
     -5.975,
     2.15,
-    1.225,
+    1.625,
     1.35,
     3.7,
-    2.9,
+    2.1,
     0.025,
   );
   for (const [z, width] of [
-    [-2.65, 2.35],
-    [1.225, 3.05],
+    [-2.25, 2.25],
+    [1.625, 2.25],
   ])
     box(service, m.trim, -5.975, 4.06, z, 1.47, 0.12, width, 0.015);
   landmarks.leftRearWindows = [
@@ -74,8 +74,9 @@ export function buildService(context) {
   landmarks.leftLowerWindows = [
     windowAt(windows, -6.38, 1.87, -7.0, 0.45, 1.95, -Math.PI / 2),
     windowAt(windows, -6.38, 1.92, -5.25, 0.72, 2.15, -Math.PI / 2),
-    windowAt(windows, -6.68, 1.92, -2.65, 0.72, 2.15, -Math.PI / 2),
-    windowAt(windows, -5.635, 1.92, -0.9, 0.8, 2.15, -Math.PI / 2),
+    windowAt(windows, -5.635, 1.92, -3.95, 0.72, 2.15, -Math.PI / 2),
+    windowAt(windows, -6.68, 1.92, -2.25, 0.72, 2.15, -Math.PI / 2),
+    windowAt(windows, -5.635, 1.92, -0.25, 0.8, 2.15, -Math.PI / 2),
   ];
   const glazedDoor = new THREE.Group();
   glazedDoor.position.set(-5.635, 1.67, 3.25);
@@ -105,7 +106,7 @@ export function buildService(context) {
   box(glazedDoor, m.metal, 0.34, -0.08, 0.11, 0.028, 0.32, 0.055);
   box(glazedDoor, m.concrete, 0, -1.35, 0.2, 1.25, 0.08, 0.6);
   for (let i = 0; i < 3; i++)
-    ac(service, -6.78, 1.05 + i * 0.96, 1.225, 0.84, -Math.PI / 2);
+    ac(service, -6.78, 1.05 + i * 0.96, 1.625, 0.74, -Math.PI / 2);
   landmarks.leftSunshades = [];
   for (const [i, length] of [1.65, 1.65, 1.65, 1.65, 1.6].entries()) {
     const shade = new THREE.Group();

@@ -118,9 +118,9 @@ export async function checkViewer(page, metrics) {
       return (
         d.night &&
         d.nightLighting.effects.visible &&
-        d.nightLighting.lights.length === 16 &&
+        d.nightLighting.lights.length === 17 &&
         d.nightLighting.lights.every((l) => l.intensity > 0 && !l.castShadow) &&
-        d.nightLighting.beams.length === 16 &&
+        d.nightLighting.beams.length === 17 &&
         d.nightLighting.beams.every(
           (b, i) =>
             b.position

@@ -154,7 +154,8 @@ export function createCampus(look) {
     wallLamp(rear, 3.75, 3.35, -7.735, Math.PI, 0.28),
     wallLamp(rear, 0.425, 3.35, -8.55, Math.PI / 2, 0.28),
   ];
-  wallLamp(service, -5.625, 3.45, -0.9, -Math.PI / 2);
+  wallLamp(service, -5.625, 3.45, -3.95, -Math.PI / 2);
+  wallLamp(service, -5.625, 3.45, -0.25, -Math.PI / 2);
   wallLamp(rear, -1.575, 3.35, -11.2, Math.PI / 2, 0.28);
   wallLamp(balcony, -3.845, 3.62, -10.9, -Math.PI / 2);
   wallLamp(balcony, -5.14, 3.15, -7.76, Math.PI);

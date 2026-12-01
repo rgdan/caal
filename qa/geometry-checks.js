@@ -156,7 +156,7 @@ export function measureGeometry() {
       new d.THREE.Vector3(1, 0, 0),
     );
     const first = ray.intersectObject(d.root, true)[0];
-    const gapOpen = [-1.45, -0.32].every((z) =>
+    const gapOpen = [-1.05, 0.4].every((z) =>
       [1.5, 2.7, 3.7].every((y) => {
         const hit = new d.THREE.Raycaster(
           new d.THREE.Vector3(-8, y, zz(z)),
@@ -178,7 +178,7 @@ export function measureGeometry() {
       first?.object === l.leftDoorGlass &&
       l.leftDoorGlass.material.color.getHex() === 0x52737b &&
       l.leftUpperWindows.length === 5 &&
-      l.leftLowerWindows.length === 4 &&
+      l.leftLowerWindows.length === 5 &&
       l.leftRearWindows.length === 2 &&
       l.leftSunshades.length === 5 &&
       l.leftSunshades.every(
@@ -308,7 +308,7 @@ export function measureGeometry() {
   restoredFill.removeFromParent();
   restoredFill.geometry.dispose();
   restoredFill.material.dispose();
-  for (const [x, y, z] of [[-6.11, 3.425, -0.9]]) {
+  for (const [x, y, z] of [[-6.11, 3.425, -3.95], [-6.11, 3.425, -0.25]]) {
     const hit = new d.THREE.Raycaster(
       new d.THREE.Vector3(x - 1, y, zz(z)),
       new d.THREE.Vector3(1, 0, 0),
