@@ -164,8 +164,12 @@ export function buildFront(context) {
   towerCabinet.position.set(-0.6, 1.45, 5.64);
   tower.add(towerCabinet);
   fixedSize.add(towerCabinet);
-  box(towerCabinet, m.blue, -0.225, 0, 0, 1.53, 2.3, 0.86, 0.025);
-  box(towerCabinet, m.navy, 0, 0.01, 0.45, 0.88, 2.08, 0.035);
+  box(towerCabinet, m.blue, -0.225, 0, -0.04, 1.53, 2.3, 0.78, 0.025);
+  for (const x of [-0.9375, 0.4875])
+    box(towerCabinet, m.blue, x, 0, 0.39, 0.105, 2.3, 0.08);
+  for (const y of [-1.095, 1.095])
+    box(towerCabinet, m.blue, -0.225, y, 0.39, 1.32, 0.11, 0.08);
+  box(towerCabinet, m.navy, -0.225, 0.01, 0.365, 1.32, 2.08, 0.03);
   for (let y = 0.5; y < 2.45; y += 0.1)
-    box(towerCabinet, m.blue, 0, y - 1.45, 0.48, 0.82, 0.026, 0.025);
+    box(towerCabinet, m.blue, -0.225, y - 1.45, 0.39, 1.26, 0.026, 0.025);
 }
