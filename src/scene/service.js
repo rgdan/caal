@@ -66,8 +66,9 @@ export function buildService(context) {
     if (i === 0 || i === 4)
       windowAt(group, 0, 0, 0, i === 0 ? 0.35 : 0.72, 2.45, -Math.PI / 2);
     else {
-      windowAt(group, 0, 0, -0.4, 0.29, 2.45, -Math.PI / 2);
-      windowAt(group, 0, 0, 0.18, 0.7, 2.45, -Math.PI / 2);
+      const narrowOnRight = i === 1 || i === 3;
+      windowAt(group, 0, 0, narrowOnRight ? 0.35 : -0.4, 0.29, 2.45, -Math.PI / 2);
+      windowAt(group, 0, 0, narrowOnRight ? -0.23 : 0.18, 0.7, 2.45, -Math.PI / 2);
     }
     landmarks.leftUpperWindows.push(group);
   }
