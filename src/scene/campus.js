@@ -69,6 +69,7 @@ export function createCampus(look) {
     fixedSize,
     fans,
     landmarks,
+    rightStairTop: 8.25,
     ...assemblies,
   };
   context.components = createComponents(context);
@@ -120,7 +121,7 @@ export function createCampus(look) {
     geo.computeVertexNormals();
     return mesh(building, geo, m.wall, x, 0, z);
   }
-  wallToRoof(1, -1.9, 12.6, 11.4);
+  wallToRoof(1, -1.8, 12.6, 11.6);
   wallToRoof(-2.675, 3.9, 5.85, 0.2);
   wallToRoof(-5.45, -1.9, 0.3, 11.4);
   Object.assign(context, { roofY, roofTilt, wallToRoof });

@@ -1,22 +1,31 @@
 // Builds the right elevation and its windows.
 
 export function buildRight(context) {
-  const { right, materials: m, landmarks, components } = context;
+  const { right, materials: m, landmarks, components, rightStairTop } = context;
   const { box, windowAt } = components;
+  const stairWindowScale = (rightStairTop - 0.3) / 7.35;
   box(right, m.wall, 5.2, 2.08, 2.4, 0.82, 3.55, 2.8, 0.025);
-  box(right, m.trim, 7.13, 7.7, 2.5, 0.1, 0.1, 3.0);
-  box(right, m.trim, 6.33, 7.7, 1.0, 1.65, 0.1, 0.1);
-  box(right, m.trim, 6.33, 7.7, 4.0, 1.65, 0.1, 0.1);
+  box(right, m.trim, 7.13, rightStairTop + 0.05, 2.5, 0.1, 0.1, 3.0);
+  box(right, m.trim, 6.33, rightStairTop + 0.05, 1.0, 1.65, 0.1, 0.1);
+  box(right, m.trim, 6.33, rightStairTop + 0.05, 4.0, 1.65, 0.1, 0.1);
   landmarks.rightStairwell = windowAt(
     right,
     7.16,
-    5.9,
+    0.3 + 5.6 * stairWindowScale,
     2.5,
     0.82,
-    2.3,
+    2.3 * stairWindowScale,
     Math.PI / 2,
   );
-  windowAt(right, 7.16, 1.9, 2.5, 0.82, 2.3, Math.PI / 2);
+  windowAt(
+    right,
+    7.16,
+    0.3 + 1.6 * stairWindowScale,
+    2.5,
+    0.82,
+    2.3 * stairWindowScale,
+    Math.PI / 2,
+  );
   for (const [i, z] of [-0.1, -1.8, -3.5, -5.2, -6.9].entries()) {
     if (i === 0 || i === 4)
       windowAt(right, 5.625, 6.18, z, 0.8, 2.4, Math.PI / 2);

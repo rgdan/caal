@@ -15,6 +15,7 @@ export function buildFront(context) {
     glazing,
     fixedSize,
     components,
+    rightStairTop,
   } = context;
   const { shape, box, mesh, awningWindow, door } = components;
   // One closed facade removes the internal outline between overlapping wall boxes.
@@ -23,8 +24,8 @@ export function buildFront(context) {
     m.wall,
     [
       [0.25, 4],
-      [5.53, 4],
-      [5.53, 3.76],
+      [5.6, 4],
+      [5.6, 3.76],
       [0.25, 3.76],
     ],
     8.6,
@@ -39,8 +40,8 @@ export function buildFront(context) {
       [7.13, 1.0],
       [5.53, 1.0],
     ],
-    7.65,
-    7.35,
+    rightStairTop,
+    rightStairTop - 0.3,
   );
   landmarks.leftBlock = box(front, m.wall, -5.225, 4.25, 4.55, 4.15, 7.9, 1.5);
   landmarks.leftBlock.position.z += 0.55;

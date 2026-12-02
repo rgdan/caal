@@ -137,17 +137,52 @@ export function buildService(context) {
 }
 
 export function buildDrainage(context) {
-  const { drainage, materials: m, components } = context;
-  const { box, beam } = components;
+  const { drainage, materials: m, components, landmarks, fixedSize, rightStairTop } = context;
+  const { box, beam, mesh } = components;
+  function roofDrain(position, direction, angle = 0) {
+    const group = new THREE.Group();
+    group.position.set(...position);
+    group.rotation.y = angle;
+    drainage.add(group);
+    fixedSize.add(group);
+    const start = new THREE.Vector3(0, 0, 0),
+      elbowStart = new THREE.Vector3(0, -0.18, 0),
+      corner = new THREE.Vector3(0, -0.43, 0),
+      elbowEnd = new THREE.Vector3(0, -0.43, direction * 0.25),
+      end = new THREE.Vector3(0, -0.43, direction * 0.6);
+    const path = new THREE.CurvePath();
+    path.add(new THREE.LineCurve3(start, elbowStart));
+    path.add(new THREE.QuadraticBezierCurve3(elbowStart, corner, elbowEnd));
+    path.add(new THREE.LineCurve3(elbowEnd, end));
+    mesh(group, new THREE.TubeGeometry(path, 24, 0.075, 10, false), m.trim, 0, 0, 0);
+    beam(group, m.trim, [0, -0.02, 0], [0, -0.08, 0], 0.088, 12);
+    beam(group, m.trim, [0, -0.43, direction * 0.48], end.toArray(), 0.083, 12);
+    return group;
+  }
+  landmarks.roofDrains = [
+    roofDrain([-5.95, 8.69, 3.65], 1, Math.PI / 2),
+    roofDrain([7.45, 8.55, 4.61], -1),
+    roofDrain([7.65, 8.55, 4.61], -1),
+  ];
   for (const z of [1.3, 1.5, 1.7]) {
-    beam(drainage, m.trim, [8.9, 0.35, z], [8.9, 7.49, z], 0.06, 10);
-    beam(drainage, m.trim, [8.9, 7.49, z], [8.73, 7.62, z], 0.06, 10);
-    for (const y of [1.4, 4.1, 6.7])
+    beam(drainage, m.trim, [8.9, 0.35, z], [8.9, rightStairTop - 0.16, z], 0.06, 10);
+    beam(drainage, m.trim, [8.9, rightStairTop - 0.16, z], [8.73, rightStairTop - 0.03, z], 0.06, 10);
+    for (const y of [1.4, 4.1, rightStairTop - 0.95])
       box(drainage, m.metal, 8.9, y, z, 0.17, 0.05, 0.16);
   }
   for (const x of [-5.39, -5.18]) {
-    beam(drainage, m.trim, [x, 0.32, 6.04], [x, 8.1, 6.04], 0.06, 10);
-    beam(drainage, m.trim, [x, 8.1, 6.04], [x, 8.2, 6.04], 0.06, 10);
+    beam(drainage, m.trim, [x, 0.32, 6.04], [x, 7.82, 6.04], 0.06, 10);
+    const elbow = new THREE.CurvePath();
+    elbow.add(new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(x, 7.82, 6.04),
+      new THREE.Vector3(x, 8.0, 6.04),
+      new THREE.Vector3(x, 8.0, 5.86),
+    ));
+    elbow.add(new THREE.LineCurve3(
+      new THREE.Vector3(x, 8.0, 5.86),
+      new THREE.Vector3(x, 8.0, 5.73),
+    ));
+    mesh(drainage, new THREE.TubeGeometry(elbow, 16, 0.06, 10, false), m.trim, 0, 0, 0);
   }
   for (const y of [1.4, 4.1, 6.7])
     box(drainage, m.metal, -5.285, y, 6.08, 0.4, 0.05, 0.14);

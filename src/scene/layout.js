@@ -82,6 +82,7 @@ export function finishBuilding(context, rearParts) {
   ]);
   const moving = new Set([
     ...fans,
+    ...landmarks.roofDrains,
     landmarks.rearBalcony,
     landmarks.rearCatwalk,
     catwalkFloor,
