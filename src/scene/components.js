@@ -111,7 +111,33 @@ export function createComponents(context) {
       [left, frontRight],
       [-width / 2, frontRight],
     ];
-    shape(g, m.navy, outline(w, d), -0.005, 0.14);
+    const fascia = shape(g, m.navy, outline(w, d), -0.005, 0.14);
+    const undersideIndices = [],
+      fasciaIndices = [],
+      normals = fascia.geometry.attributes.normal;
+    // Reuse the bottom face so the white soffit stays inside the blue fascia.
+    for (let i = 0; i < normals.count; i += 3) {
+      const indices = normals.getY(i) < -0.99 ? undersideIndices : fasciaIndices;
+      indices.push(i, i + 1, i + 2);
+    }
+    const underside = fascia.geometry.clone();
+    underside.clearGroups();
+    underside.setIndex(undersideIndices);
+    fascia.geometry.clearGroups();
+    fascia.geometry.setIndex(fasciaIndices);
+    const soffitMaterial = m.trim.clone();
+    // Neutralize the green ground bounce on the downward-facing white soffit.
+    soffitMaterial.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <lights_pars_begin>",
+        THREE.ShaderChunk.lights_pars_begin.replace(
+          "hemiLight.groundColor",
+          "vec3(dot(hemiLight.groundColor, vec3(0.2126, 0.7152, 0.0722)))",
+        ),
+      );
+    };
+    soffitMaterial.customProgramCacheKey = () => "neutral-roof-soffit";
+    mesh(g, underside, soffitMaterial, 0, 0, 0);
     const surface = shape(g, m.roof, outline(w + 0.07, d + 0.07), 0.09, 0.1);
     box(g, m.trim, 0, 0.08, -d / 2, w + 0.1, 0.16, 0.065);
     for (const [a, b, end] of [
