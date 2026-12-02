@@ -70,6 +70,7 @@ export function createCampus(look) {
     fans,
     landmarks,
     rightStairTop: 8.25,
+    rearDepthExtension: 0.8,
     ...assemblies,
   };
   context.components = createComponents(context);
@@ -105,7 +106,7 @@ export function createCampus(look) {
   box(building, m.wall, 1.0, 6.08, -1.9, 12.6, 4.45, 11.4, 0.025);
   const roofTilt = 0.18,
     roofY = 9.7175;
-  landmarks.mainRoof = roof(building, 0.85, roofY, -1.15, 15.6, 17.1, roofTilt);
+  landmarks.mainRoof = roof(building, 0.85, roofY, -1.15, 15.6, 19.1, roofTilt);
   function wallToRoof(x, z, w, d) {
     const geo = new THREE.BoxGeometry(w, 1, d),
       p = geo.attributes.position;
@@ -133,8 +134,8 @@ export function createCampus(look) {
   const rearParts = buildRear(context);
   const { balcony } = rearParts;
   const site = [
-    [-9, -13.2],
-    [9.7, -13.2],
+    [-9, -13.2 - context.rearDepthExtension],
+    [9.7, -13.2 - context.rearDepthExtension],
     [9.7, 7],
     [-9, 7],
   ];
@@ -149,16 +150,16 @@ export function createCampus(look) {
   ];
   landmarks.rightElevationLights = [
     wallLamp(right, 6.35, 3.35, 0.975, Math.PI, 0.28),
-    ...[0.075, -3.7, -7.12].map((z) =>
+    ...context.rightLowerLightZ.map((z) =>
       wallLamp(right, 4.825, 3.35, z, Math.PI / 2, 0.28),
     ),
-    wallLamp(rear, 3.75, 3.35, -7.735, Math.PI, 0.28),
-    wallLamp(rear, 0.425, 3.35, -8.55, Math.PI / 2, 0.28),
+    wallLamp(rear, 3.75, 3.35, -9.335, Math.PI, 0.28),
+    wallLamp(rear, 0.425, 3.35, -9.65, Math.PI / 2, 0.28),
   ];
   wallLamp(service, -5.625, 3.45, -3.95, -Math.PI / 2);
   wallLamp(service, -5.625, 3.45, -0.25, -Math.PI / 2);
-  wallLamp(rear, -1.575, 3.35, -11.2, Math.PI / 2, 0.28);
-  wallLamp(balcony, -3.845, 3.62, -10.9, -Math.PI / 2);
+  wallLamp(rear, -1.575, 3.35, -11.2 - context.rearDepthExtension, Math.PI / 2, 0.28);
+  wallLamp(balcony, -3.845, 3.62, -10.9 - context.rearDepthExtension, -Math.PI / 2);
   wallLamp(balcony, -5.14, 3.15, -7.76, Math.PI);
   finishBuilding(context, rearParts);
   const nightLighting = createNightLighting({

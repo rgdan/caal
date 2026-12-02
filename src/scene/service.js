@@ -137,7 +137,7 @@ export function buildService(context) {
 }
 
 export function buildDrainage(context) {
-  const { drainage, materials: m, components, landmarks, fixedSize, rightStairTop } = context;
+  const { drainage, materials: m, components, landmarks, fixedSize, rightStairTop, rearDepthExtension } = context;
   const { box, beam, mesh } = components;
   function roofDrain(position, direction, angle = 0) {
     const group = new THREE.Group();
@@ -187,10 +187,10 @@ export function buildDrainage(context) {
   for (const y of [1.4, 4.1, 6.7])
     box(drainage, m.metal, -5.285, y, 6.08, 0.4, 0.05, 0.14);
   for (const x of [-3.68, -3.5]) {
-    beam(drainage, m.trim, [x, 0.45, -12.54], [x, 7.45, -12.54], 0.06, 10);
-    beam(drainage, m.trim, [x, 7.45, -12.54], [x, 7.57, -12.42], 0.06, 10);
-    beam(drainage, m.trim, [x, 0.45, -12.54], [x, 0.32, -12.66], 0.06, 10);
+    beam(drainage, m.trim, [x, 0.45, -12.54 - rearDepthExtension], [x, 7.45, -12.54 - rearDepthExtension], 0.06, 10);
+    beam(drainage, m.trim, [x, 7.45, -12.54 - rearDepthExtension], [x, 7.57, -12.42 - rearDepthExtension], 0.06, 10);
+    beam(drainage, m.trim, [x, 0.45, -12.54 - rearDepthExtension], [x, 0.32, -12.66 - rearDepthExtension], 0.06, 10);
   }
   for (const y of [1.4, 3.4, 5.7, 6.65])
-    box(drainage, m.trim, -3.59, y, -12.59, 0.42, 0.065, 0.12);
+    box(drainage, m.trim, -3.59, y, -12.59 - rearDepthExtension, 0.42, 0.065, 0.12);
 }

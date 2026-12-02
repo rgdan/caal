@@ -79,6 +79,7 @@ export function finishBuilding(context, rearParts) {
     landmarks.rearBalconySlab,
     landmarks.rearServiceBeam,
     landmarks.rearServiceWall,
+    landmarks.rearExtension,
   ]);
   const moving = new Set([
     ...fans,

@@ -339,35 +339,48 @@ export function measureGeometry() {
   const row = elevationLights
     .slice(1, 4)
     .map((l) => l.getWorldPosition(new d.THREE.Vector3()));
+  const lowerWindowPositions = d.landmarks.rightLowerWindows.map((window) =>
+    window.getWorldPosition(new d.THREE.Vector3()),
+  );
+  const lowerWallEnd = new d.THREE.Box3().setFromObject(d.landmarks.rearExtension).min.z,
+    windowSpacing = (zz(-0.03) - zz(-7.8)) / 4;
   if (
-    !row.every(
-      (p) => Math.abs(p.x - 6.525) < 0.01 && Math.abs(p.y - 3.35) < 0.01,
-    ) ||
-    row[0].z >= zz(1) ||
-    row[0].z <= zz(-0.85) ||
-    row[1].z >= zz(-2.75) ||
-    row[1].z <= zz(-4.65) ||
-    row[2].z >= zz(-6.9) ||
-    row[2].z <= zz(-7.5)
+    lowerWindowPositions.length !== 5 ||
+    lowerWindowPositions.some((p, i) =>
+      Math.abs(p.z - (zz(-0.03) - i * windowSpacing)) > 0.01,
+    )
   )
-    throw new Error(
-      "Three lower-wall lights must sit between the marked windows and at the rear end",
-    );
-  for (const z of [1.1, -0.9, -3, -5.1, -6.8]) {
+    throw new Error("Five lower windows must be equally spaced between the marked end positions");
+  const expectedLightZ = [
+    (lowerWindowPositions[0].z + lowerWindowPositions[1].z) / 2,
+    (lowerWindowPositions[2].z + lowerWindowPositions[3].z) / 2,
+    (lowerWindowPositions[4].z + lowerWallEnd) / 2,
+  ];
+  if (row.some((p, i) =>
+    Math.abs(p.x - 6.525) > 0.01 ||
+    Math.abs(p.y - 3.35) > 0.01 ||
+    Math.abs(p.z - expectedLightZ[i]) > 0.01,
+  ))
+    throw new Error("Lower lights must sit between windows 1–2, 3–4, and after window 5");
+  for (const { z } of lowerWindowPositions) {
     const hit = new d.THREE.Raycaster(
-      new d.THREE.Vector3(8, 3.325, zz(z)),
+      new d.THREE.Vector3(8, 3.325, z),
       new d.THREE.Vector3(-1, 0, 0),
     ).intersectObject(d.root, true)[0];
     if (hit?.object.material.color.getHex() !== 0xc7c6bc)
-      throw new Error("Old five-light row must be removed");
+      throw new Error("Lower lights must stay in the gaps rather than above windows");
   }
   for (const [point, direction] of [
     [
-      [1, 3.28, -11.2],
+      [3, 3.28, -9.65],
       [-1, 0, 0],
     ],
     [
-      [-5, 3.595, -10.9],
+      [1, 3.28, -12.0],
+      [-1, 0, 0],
+    ],
+    [
+      [-5, 3.595, -11.7],
       [1, 0, 0],
     ],
     [
@@ -438,7 +451,8 @@ export function measureGeometry() {
   const rearBay = boxOf(d.landmarks.rearUpperBay),
     rearPier = boxOf(d.landmarks.rearLowerPier),
     rearTall = boxOf(d.landmarks.rearTallBlock),
-    ground = boxOf(d.landmarks.groundFloor);
+    ground = boxOf(d.landmarks.groundFloor),
+    rearExtension = boxOf(d.landmarks.rearExtension);
   if (d.landmarks.rearRoofACs.length !== 7)
     throw new Error("Rear rooftops require all seven marked AC units");
   for (const [index, unit] of d.landmarks.rearRoofACs.entries()) {
@@ -495,15 +509,15 @@ export function measureGeometry() {
       "Rear door requires the long blank wall from the right corner",
     );
   for (const [x, z] of [
-    [5, -7.6],
-    [3.7, -7.6],
-    [1.5, -10.1],
-    [-0.9, -12.5],
-    [-3.5, -12.5],
-    [-4.2, -12.5],
+    [5, -9.3],
+    [3.7, -9.3],
+    [1.5, -10.9],
+    [-0.9, -13.3],
+    [-3.5, -13.3],
+    [-4.2, -13.3],
   ]) {
     const hit = new d.THREE.Raycaster(
-      new d.THREE.Vector3(x, 1.2, zz(-14)),
+      new d.THREE.Vector3(x, 1.2, zz(-16)),
       new d.THREE.Vector3(0, 0, 1),
     ).intersectObject(d.root, true)[0];
     if (!hit || Math.abs(hit.point.z - zz(z)) > 0.15)
@@ -511,8 +525,8 @@ export function measureGeometry() {
   }
   const rearPlan = [
     [ground.max.x, -6.8],
-    [ground.max.x, ground.min.z],
-    [rearPier.max.x, ground.min.z],
+    [ground.max.x, rearExtension.min.z],
+    [rearPier.max.x, rearExtension.min.z],
     [rearPier.max.x, rearPier.min.z],
     [rearPier.min.x, rearPier.min.z],
     [rearTall.max.x, rearTall.min.z],
@@ -527,10 +541,10 @@ export function measureGeometry() {
     Math.abs(rearTall.min.y - 0.305) > 0.03 ||
     Math.abs(rearBay.min.y - 3.65) > 0.03 ||
     Math.abs(rearBay.max.y - 7.3) > 0.03 ||
-    Math.abs(rearTall.min.z - zz(-12.5)) > 0.03 ||
+    Math.abs(rearTall.min.z - zz(-13.3)) > 0.03 ||
     Math.abs(rearTall.max.z - ground.min.z) > 0.03 ||
-    Math.abs(rearBay.min.z - zz(-9.5)) > 0.03 ||
-    Math.abs(rearPier.min.z - zz(-10.1)) > 0.03 ||
+    Math.abs(rearBay.min.z - zz(-10.3)) > 0.03 ||
+    Math.abs(rearPier.min.z - zz(-10.9)) > 0.03 ||
     d.landmarks.rearStep ||
     Math.abs(rearPier.max.x - 2.1) > 0.03 ||
     Math.abs(rearTall.max.x - rearPier.min.x) > 0.03
@@ -637,7 +651,7 @@ export function measureGeometry() {
   }
   for (const y of [1.96, 6.12]) {
     const hit = new d.THREE.Raycaster(
-      new d.THREE.Vector3(-5, y, zz(-11.6)),
+      new d.THREE.Vector3(-5, y, zz(-12.4)),
       new d.THREE.Vector3(1, 0, 0),
     ).intersectObject(d.root, true)[0];
     let windowVisible = false;
@@ -662,7 +676,7 @@ export function measureGeometry() {
       "Rear side windows must be tall and narrow, closely stacked, with clearance below the coping",
     );
   const returnWindowHit = new d.THREE.Raycaster(
-    new d.THREE.Vector3(-2.85, 1.96, zz(-14)),
+    new d.THREE.Vector3(-2.85, 1.96, zz(-16)),
     new d.THREE.Vector3(0, 0, 1),
   ).intersectObject(d.root, true)[0];
   if (returnWindowHit?.object !== d.landmarks.rearTallBlock)
@@ -671,18 +685,50 @@ export function measureGeometry() {
     catwalkFloor = boxOf(d.landmarks.rearCatwalkFloor),
     rearCap = boxOf(d.landmarks.rearTallCap);
   if (
+    Math.abs(rearExtension.min.z - zz(-9.3)) > 0.01 ||
+    Math.abs(rearExtension.min.x - rearTall.min.x) > 0.03 ||
+    Math.abs(rearDoorPoint[2] - (rearExtension.min.z - 0.072)) > 0.01
+  )
+    throw new Error("Rear extension must stop at the marked plane with its door on the new face");
+  for (const unit of d.landmarks.rearRoofACs) {
+    const normal = new d.THREE.Vector3(0, 0, 1).transformDirection(unit.matrixWorld),
+      position = unit.getWorldPosition(new d.THREE.Vector3());
+    const hit = new d.THREE.Raycaster(
+      position.clone().addScaledVector(normal, 0.8),
+      normal.negate(),
+    ).intersectObject(d.root, true)[0];
+    if (
+      !hit || hit.point.distanceTo(position) > 0.25 ||
+      hit.object.material.color.getHex() !== 0xe9e9df
+    )
+      throw new Error("Rear extension must leave every rooftop AC exposed");
+  }
+
+  if (
     d.landmarks.rearCatwalkSlab ||
     Math.abs(catwalkFloor.max.y - rearCap.max.y) > 0.01 ||
     Math.abs(catwalk.max.y - catwalkFloor.max.y - 1.09) > 0.03 ||
-    catwalkFloor.max.z - catwalkFloor.min.z < 2.82 ||
-    catwalkFloor.max.z - catwalkFloor.min.z > 2.96
+    catwalkFloor.max.z - catwalkFloor.min.z < 3.2 ||
+    catwalkFloor.max.z - catwalkFloor.min.z > 3.3 ||
+    Math.abs(catwalkFloor.max.x - catwalkFloor.min.x - 1.075) > 0.01 ||
+    catwalkFloor.max.z >= zz(-7.75) ||
+    rearCap.min.x < rearExtension.min.x - 0.001 ||
+    Math.abs(rearCap.max.z - rearExtension.min.z) > 0.001
   )
     throw new Error(
       "Open upper platform must stay level with shortened block coping and retain its tall railings",
     );
+  for (const [z, railingExpected] of [[-9, true], [-8.5, false], [-7.95, false]]) {
+    const hit = new d.THREE.Raycaster(
+      new d.THREE.Vector3(-6, 8.38, zz(z)),
+      new d.THREE.Vector3(1, 0, 0),
+    ).intersectObject(d.landmarks.rearCatwalk, true)[0];
+    if (Boolean(hit) !== railingExpected)
+      throw new Error("Upper platform railing must stop before the wall return");
+  }
   for (const [x, solid] of [
-    [-4.925, false],
-    [-5, true],
+    [-5.25, false],
+    [-5.3, true],
   ]) {
     const hit = new d.THREE.Raycaster(
       new d.THREE.Vector3(x, 9, zz(-9.895)),
@@ -741,17 +787,24 @@ export function measureGeometry() {
   for (const x of [-6.4, -5.8, -5.1, -4.45, -4.1, -1.5, 6.8])
     for (const y of [9.7]) {
       const hit = new d.THREE.Raycaster(
-        new d.THREE.Vector3(x, y, zz(-10)),
+        new d.THREE.Vector3(x, y, zz(-11)),
         new d.THREE.Vector3(0, 0, 1),
       ).intersectObject(d.root, true)[0];
+      const extended = x >= rearExtension.min.x;
       if (
-        hit?.object !== d.landmarks.rearServiceWall ||
-        Math.abs(hit.point.z - zz(-7.7)) > 0.005
+        hit?.object !== (extended ? d.landmarks.rearExtension : d.landmarks.rearServiceWall) ||
+        Math.abs(hit.point.z - zz(extended ? -9.3 : -7.7)) > 0.005
       )
         throw new Error(
           "Rear wall must be continuous up to the roof, without overlapping seams",
         );
     }
+  const rearRoofSupportHit = new d.THREE.Raycaster(
+    new d.THREE.Vector3(-4.95, 9.7, zz(-11)),
+    new d.THREE.Vector3(0, 0, 1),
+  ).intersectObject(d.root, true)[0];
+  if (rearRoofSupportHit?.object.material.color.getHex() !== 0xe9e9df)
+    throw new Error("Rear roof needs a visible support beside the upper platform");
   const roofHit = (x, z) =>
     new d.THREE.Raycaster(
       new d.THREE.Vector3(x, 15, z),
@@ -782,10 +835,12 @@ export function measureGeometry() {
     roofHit(-3, 4.95)
   )
     throw new Error("Roof must extend to the marked front edge");
+  if (roofHit(3, zz(-10.8)))
+    throw new Error("Rear roof must stop at the marked overhang edge");
   for (const [x, z] of [
     [-7.3, 0],
     [8.3, 0],
-    [3, -9.4],
+    [3, -10.4],
   ]) {
     const top = roofHit(x, zz(z));
     if (!top) throw new Error("Missing enlarged side or rear roof overhang");
@@ -814,8 +869,8 @@ export function measureGeometry() {
       "Tall rear block projects farthest and upper bay touches its side after blank wall",
     );
   for (const [x, z] of [
-    [6, -7.6],
-    [3, -9.5],
+    [6, -9.3],
+    [3, -10.3],
   ]) {
     const hit = new d.THREE.Raycaster(
       new d.THREE.Vector3(x, 5, zz(-12)),
