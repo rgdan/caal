@@ -14,13 +14,13 @@ An interactive 3D model of the TEC CAAL building.
 
 ## Features
 
-- Rotate and zoom around the building.
+- Rotate, pan, and zoom around the building.
 - Start an automatic orbit.
 - Switch between day and night.
 - Change the background color.
 - Pause motion, reset the view, or use fullscreen.
 
-Drag to rotate and scroll or pinch to zoom. The menu contains the other options.
+Drag to rotate, hold Shift and drag to pan, and scroll or pinch to zoom. The menu contains the other options.
 
 ## Run locally
 

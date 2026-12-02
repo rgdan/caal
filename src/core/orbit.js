@@ -40,7 +40,8 @@ export function createDioramaOrbit(
 ) {
   const controls = new OrbitControls(camera, canvas);
   if (target) controls.target.copy(target);
-  controls.enablePan = false;
+  controls.enablePan = true;
+  controls.screenSpacePanning = true;
   controls.autoRotate = false;
   // No damping tail: a drag must not move the camera after QA resets it.
   controls.enableDamping = false;

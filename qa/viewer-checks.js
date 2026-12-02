@@ -302,4 +302,56 @@ export async function checkViewer(page, metrics) {
       clientX: 150,
       clientY: 200,
     });
+  await page.evaluate(() => window.__diorama.orbit.reset());
+  const cameraState = () => {
+    const d = window.__diorama;
+    return {
+      position: d.camera.position.toArray(),
+      target: d.orbit.controls.target.toArray(),
+      offset: d.camera.position.clone().sub(d.orbit.controls.target).toArray(),
+      zoom: d.camera.zoom,
+    };
+  };
+  const beforePan = await page.evaluate(cameraState),
+    canvasBounds = await page.locator("canvas").boundingBox(),
+    dragX = canvasBounds.x + canvasBounds.width * 0.6,
+    dragY = canvasBounds.y + canvasBounds.height * 0.55;
+  await page.keyboard.down("Shift");
+  try {
+    await page.mouse.move(dragX, dragY);
+    await page.mouse.down();
+    await page.mouse.move(dragX + 40, dragY + 30, { steps: 3 });
+    await page.mouse.up();
+  } finally {
+    await page.keyboard.up("Shift");
+  }
+  const afterPan = await page.evaluate(cameraState);
+  assert(
+    afterPan.target.some((value, i) => Math.abs(value - beforePan.target[i]) > 0.1) &&
+      afterPan.offset.every((value, i) => Math.abs(value - beforePan.offset[i]) < 1e-7) &&
+      afterPan.zoom === beforePan.zoom,
+    "Shift-drag translates the camera and target together without rotating or zooming",
+  );
+  await page.mouse.move(dragX, dragY);
+  await page.mouse.down();
+  await page.mouse.move(dragX + 30, dragY - 20, { steps: 3 });
+  await page.mouse.up();
+  const afterRotate = await page.evaluate(cameraState);
+  assert(
+    afterRotate.target.every((value, i) => Math.abs(value - afterPan.target[i]) < 1e-7),
+    "Regular drag preserves the panned target",
+  );
+  assert(
+    afterRotate.offset.some((value, i) => Math.abs(value - afterPan.offset[i]) > 0.1),
+    "Regular drag still rotates after panning",
+  );
+  await page.evaluate(() => window.__diorama.orbit.reset());
+  const afterReset = await page.evaluate(cameraState);
+  assert(
+    afterReset.position.every((value, i) => Math.abs(value - beforePan.position[i]) < 1e-7) &&
+      afterReset.target.every((value, i) => Math.abs(value - beforePan.target[i]) < 1e-7) &&
+      afterReset.zoom === beforePan.zoom,
+    "Reset restores camera and target after panning",
+  );
+
 }
