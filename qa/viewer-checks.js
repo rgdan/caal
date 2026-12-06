@@ -197,12 +197,22 @@ export async function checkViewer(page, metrics) {
       false,
       "Fullscreen closes the drawer",
     );
+    assert.equal(
+      await page.locator("canvas").evaluate((el) => getComputedStyle(el).cursor),
+      "none",
+      "Fullscreen hides the pointer over the scene",
+    );
     await page.evaluate(() => document.exitFullscreen());
     await page.waitForFunction(() => document.fullscreenElement === null);
     assert.equal(
       await page.locator("#menu-toggle").isVisible(),
       true,
       "Exiting fullscreen restores the menu button",
+    );
+    assert.notEqual(
+      await page.locator("canvas").evaluate((el) => getComputedStyle(el).cursor),
+      "none",
+      "Exiting fullscreen restores the pointer",
     );
     await page.waitForFunction(
       () => window.__diorama.camera.aspect === innerWidth / innerHeight,

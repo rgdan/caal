@@ -41,6 +41,9 @@ main {
   height: 100dvh;
   background: var(--scene-background);
 }
+main:fullscreen {
+  cursor: none;
+}
 main:fullscreen .scene-ui {
   display: none;
 }
