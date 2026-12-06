@@ -140,13 +140,14 @@ export function createCampus(look) {
     [-9, 7],
   ];
   shape(landscape, m.concrete, site, 0.3, 0.55);
-  wallLamp(front, 4.6, 2.7, 4.02);
-  wallLamp(front, -4.8, 2.7, 5.87);
-  wallLamp(tower, -0.6, 2.9, 5.35);
-  wallLamp(tower, 0.29, 2.9, 4.45, Math.PI / 2);
+  const frontLightHeight = 3.3;
+  wallLamp(front, 4.6, frontLightHeight, 4.02);
+  wallLamp(front, -4.8, frontLightHeight, 5.87);
+  wallLamp(tower, -0.6, frontLightHeight, 5.35);
+  wallLamp(tower, 0.29, frontLightHeight, 4.45, Math.PI / 2);
   landmarks.entranceLights = [
-    wallLamp(tower, -1.49, 3.3, 4.45, -Math.PI / 2),
-    wallLamp(front, -3.14, 3.3, 4.45, Math.PI / 2),
+    wallLamp(tower, -1.49, frontLightHeight, 4.45, -Math.PI / 2),
+    wallLamp(front, -3.14, frontLightHeight, 4.45, Math.PI / 2),
   ];
   landmarks.rightElevationLights = [
     wallLamp(right, 6.35, 3.35, 0.975, Math.PI, 0.28),
