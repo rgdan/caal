@@ -9,14 +9,23 @@ export async function checkScreenshotDownloads(page) {
       target: d.orbit.controls.target.toArray(),
       time: d.time,
       background: d.background,
+      transparent: d.transparentBackground,
       width: canvas.width,
       height: canvas.height,
     };
   };
   const before = await page.evaluate(readView),
     background = before.background.slice(1).match(/../g).map((v) => parseInt(v, 16));
+  await page.locator("#background-settings > summary").click();
   for (const transparent of [false, true]) {
     await page.getByLabel("Transparent background", { exact: true }).setChecked(transparent);
+    const viewBeforeScreenshot = await page.evaluate(readView);
+    assert.equal(viewBeforeScreenshot.transparent, transparent, "Background control selects transparency for the scene and PNG");
+    assert.equal(
+      await page.locator("main").evaluate((el) => getComputedStyle(el).backgroundImage !== "none"),
+      transparent,
+      "Transparent scene uses a checkerboard preview",
+    );
     const ready = page.waitForEvent("download");
     await page.getByRole("button", { name: "Download screenshot", exact: true }).click();
     const download = await ready;
@@ -58,7 +67,8 @@ export async function checkScreenshotDownloads(page) {
       assert.deepEqual(image.menuPixel, [...background, 255], "Colored PNG excludes the menu");
       assert.equal(image.clearPixels, 0, "Colored PNG is fully opaque");
     }
-    assert.deepEqual(await page.evaluate(readView), before, "Screenshot preserves the view and scene state");
+    assert.deepEqual(await page.evaluate(readView), viewBeforeScreenshot, "Screenshot preserves the view and scene state");
+    assert.equal(await page.locator("#screenshot-status").textContent(), "", "Successful screenshots do not show a status message");
   }
   await page.evaluate(() => {
     const d = window.__diorama;
@@ -75,4 +85,10 @@ export async function checkScreenshotDownloads(page) {
       delete window.__savedScreenshot;
     });
   }
+  await page.locator("#background-color").dispatchEvent("input");
+  assert.equal(await page.getByLabel("Transparent background", { exact: true }).isChecked(), false,
+    "Choosing a color restores the colored background");
+  assert.equal((await page.evaluate(readView)).transparent, false);
+  await page.locator("#background-settings > summary").click();
+
 }

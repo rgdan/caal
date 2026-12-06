@@ -1,5 +1,6 @@
 export function connectMenu(viewer) {
   const backgroundInput = document.querySelector("#background-color");
+  const transparentBackground = document.querySelector("#background-transparent");
   const nightButton = document.querySelector("#night");
   const pauseButton = document.querySelector("#pause");
   const autoOrbitButton = document.querySelector("#auto-orbit");
@@ -16,6 +17,8 @@ export function connectMenu(viewer) {
     document.querySelector("meta[name=theme-color]").content =
       viewer.background;
     backgroundInput.value = viewer.background;
+    transparentBackground.checked = viewer.transparentBackground;
+    document.documentElement.toggleAttribute("data-transparent", viewer.transparentBackground);
     document.documentElement.toggleAttribute("data-night", viewer.night);
     nightButton.setAttribute("aria-pressed", String(viewer.night));
     pauseButton.setAttribute(
@@ -34,6 +37,9 @@ export function connectMenu(viewer) {
   backgroundInput.addEventListener("input", () =>
     viewer.setBackground(backgroundInput.value),
   );
+  transparentBackground.addEventListener("change", () =>
+    viewer.setTransparentBackground(transparentBackground.checked),
+  );
   nightButton.addEventListener("click", () => viewer.setNight(!viewer.night));
   pauseButton.addEventListener("click", () => viewer.toggleMotion());
   autoOrbitButton.addEventListener("click", () => viewer.toggleAutoOrbit());
@@ -42,14 +48,13 @@ export function connectMenu(viewer) {
     .addEventListener("click", () => viewer.reset());
 
   const screenshotButton = document.querySelector("#screenshot"),
-    transparentScreenshot = document.querySelector("#screenshot-transparent"),
     screenshotStatus = document.querySelector("#screenshot-status");
   screenshotButton.addEventListener("click", async () => {
     screenshotButton.disabled = true;
     screenshotStatus.textContent = "";
     try {
-      const transparent = transparentScreenshot.checked,
-        blob = await viewer.captureScreenshot({ transparent }),
+      const transparent = viewer.transparentBackground,
+        blob = await viewer.captureScreenshot(),
         url = URL.createObjectURL(blob),
         link = document.createElement("a");
       link.href = url;
@@ -58,7 +63,6 @@ export function connectMenu(viewer) {
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      screenshotStatus.textContent = "PNG download started.";
     } catch {
       screenshotStatus.textContent = "Could not save the screenshot. Try again.";
     } finally {

@@ -44,7 +44,8 @@ export function createViewer(canvas) {
     time = 0,
     frozen = false,
     last = 0,
-    autoOrbit = false;
+    autoOrbit = false,
+    transparentBackground = false;
   let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const backgrounds = { day: "#f5f4ee", night: "#111c2a" };
   const listeners = new Set();
@@ -77,9 +78,14 @@ export function createViewer(canvas) {
   function setBackground(color) {
     if (!/^#[0-9a-f]{6}$/i.test(color)) return;
     backgrounds[night ? "night" : "day"] = color;
+    transparentBackground = false;
     notify();
   }
-  function captureScreenshot({ transparent = false } = {}) {
+  function setTransparentBackground(enabled) {
+    transparentBackground = Boolean(enabled);
+    notify();
+  }
+  function captureScreenshot({ transparent = transparentBackground } = {}) {
     render();
     const image = document.createElement("canvas");
     image.width = canvas.width;
@@ -177,6 +183,7 @@ export function createViewer(canvas) {
     view,
     start,
     setBackground,
+    setTransparentBackground,
     captureScreenshot,
     toggleAutoOrbit,
     toggleMotion,
@@ -196,6 +203,9 @@ export function createViewer(canvas) {
     },
     get night() {
       return night;
+    },
+    get transparentBackground() {
+      return transparentBackground;
     },
     get background() {
       return backgrounds[night ? "night" : "day"];

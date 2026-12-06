@@ -71,7 +71,8 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--active);
   outline-offset: 3px;
 }
@@ -247,14 +248,57 @@ input[type="color"] {
   background: var(--surface);
   cursor: pointer;
 }
+.background-row {
+  align-items: flex-start;
+}
+.background-row > .help {
+  margin-top: 10px;
+}
+.background-settings {
+  flex: 1;
+  min-width: 0;
+}
+.background-settings summary {
+  list-style: none;
+  cursor: pointer;
+}
+.background-settings summary::-webkit-details-marker {
+  display: none;
+}
+.background-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.background-choice svg {
+  width: 12px;
+  height: 12px;
+}
+.background-settings[open] .background-choice svg {
+  transform: rotate(180deg);
+}
+.background-preview {
+  display: block;
+  width: 30px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--scene-background);
+}
+.background-options {
+  margin-left: 12px;
+  border-left: 1px solid var(--line);
+}
+:root[data-transparent] main,
+:root[data-transparent] .background-preview {
+  background: repeating-conic-gradient(#d5d8d5 0% 25%, #f5f4ee 0% 50%) 0 0 / 16px 16px;
+}
 #screenshot:disabled {
   opacity: 0.6;
   cursor: wait;
 }
-.screenshot-option {
-  cursor: pointer;
-}
-.screenshot-option input {
+.background-options input[type="checkbox"] {
   width: 18px;
   height: 18px;
   accent-color: var(--active);

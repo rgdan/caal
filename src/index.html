@@ -153,25 +153,37 @@
               >Switch between daylight and the illuminated night scene.</span
             >
           </div>
-          <div class="control-row">
-            <label class="control" for="background-color"
-              ><span>Background</span
-              ><input
-                id="background-color"
-                type="color"
-                value="#f5f4ee" /></label
-            ><button
+          <div class="control-row background-row">
+            <details id="background-settings" class="background-settings">
+              <summary class="control">
+                <span>Background</span>
+                <span class="background-choice" aria-hidden="true">
+                  <span class="background-preview"></span>
+                  <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+              </summary>
+              <div class="background-options">
+                <label class="control" for="background-color">
+                  <span>Color</span>
+                  <input id="background-color" type="color" value="#f5f4ee" aria-label="Background color" />
+                </label>
+                <label class="control" for="background-transparent">
+                  <span>Transparent</span>
+                  <input id="background-transparent" type="checkbox" aria-label="Transparent background" />
+                </label>
+              </div>
+            </details>
+            <button
               class="help"
               type="button"
               aria-label="About background"
               aria-expanded="false"
               aria-describedby="tip-background"
-            >
-              ?</button
-            ><span class="tip" id="tip-background" role="tooltip" hidden
-              >Choose the scene background color. Day and night colors are
-              remembered separately during this visit.</span
-            >
+            >?</button>
+            <span class="tip" id="tip-background" role="tooltip" hidden>
+              Choose a color or transparent background for the scene and screenshots.
+              Day and night colors are remembered separately during this visit.
+            </span>
           </div>
           <div class="control-row">
             <button id="screenshot" class="control" type="button" aria-label="Download screenshot">
@@ -185,14 +197,10 @@
               aria-describedby="tip-screenshot"
             >?</button>
             <span class="tip" id="tip-screenshot" role="tooltip" hidden>
-              Download the current view as a PNG without the menu. Keep the selected
-              background color or choose a transparent background below.
+              Download the current view as a PNG without the menu, using the
+              color or transparency selected in Background.
             </span>
           </div>
-          <label class="control screenshot-option" for="screenshot-transparent">
-            <span>Transparent background</span>
-            <input id="screenshot-transparent" type="checkbox" />
-          </label>
           <p id="screenshot-status" role="status"></p>
           <div class="separator" role="separator"></div>
           <div class="control-row">
