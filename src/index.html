@@ -173,6 +173,27 @@
               remembered separately during this visit.</span
             >
           </div>
+          <div class="control-row">
+            <button id="screenshot" class="control" type="button" aria-label="Download screenshot">
+              Screenshot
+            </button>
+            <button
+              class="help"
+              type="button"
+              aria-label="About screenshots"
+              aria-expanded="false"
+              aria-describedby="tip-screenshot"
+            >?</button>
+            <span class="tip" id="tip-screenshot" role="tooltip" hidden>
+              Download the current view as a PNG without the menu. Keep the selected
+              background color or choose a transparent background below.
+            </span>
+          </div>
+          <label class="control screenshot-option" for="screenshot-transparent">
+            <span>Transparent background</span>
+            <input id="screenshot-transparent" type="checkbox" />
+          </label>
+          <p id="screenshot-status" role="status"></p>
           <div class="separator" role="separator"></div>
           <div class="control-row">
             <button

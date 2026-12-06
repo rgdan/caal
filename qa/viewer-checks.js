@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { checkScreenshotDownloads } from "./screenshot-checks.js";
 
 export async function checkViewer(page, metrics) {
   const first = await page.screenshot();
@@ -111,6 +112,7 @@ export async function checkViewer(page, metrics) {
     "rgb(220, 230, 228)",
     "Color picker changes the whole scene background",
   );
+  await checkScreenshotDownloads(page);
   await page.getByRole("button", { name: "Night mode", exact: true }).click();
   assert(
     await page.evaluate(() => {

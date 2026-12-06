@@ -41,6 +41,31 @@ export function connectMenu(viewer) {
     .querySelector("#reset")
     .addEventListener("click", () => viewer.reset());
 
+  const screenshotButton = document.querySelector("#screenshot"),
+    transparentScreenshot = document.querySelector("#screenshot-transparent"),
+    screenshotStatus = document.querySelector("#screenshot-status");
+  screenshotButton.addEventListener("click", async () => {
+    screenshotButton.disabled = true;
+    screenshotStatus.textContent = "";
+    try {
+      const transparent = transparentScreenshot.checked,
+        blob = await viewer.captureScreenshot({ transparent }),
+        url = URL.createObjectURL(blob),
+        link = document.createElement("a");
+      link.href = url;
+      link.download = `tec-caal${transparent ? "-transparent" : ""}.png`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      screenshotStatus.textContent = "PNG download started.";
+    } catch {
+      screenshotStatus.textContent = "Could not save the screenshot. Try again.";
+    } finally {
+      screenshotButton.disabled = false;
+    }
+  });
+
   function closeTips() {
     for (const button of helpButtons) {
       button.setAttribute("aria-expanded", "false");

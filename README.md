@@ -18,6 +18,7 @@ An interactive 3D model of the TEC CAAL building.
 - Start an automatic orbit.
 - Switch between day and night.
 - Change the background color.
+- Download a PNG with a colored or transparent background.
 - Pause motion, reset the view, or use fullscreen.
 
 Drag to rotate, hold Shift and drag to pan, and scroll or pinch to zoom. The menu contains the other options.

@@ -244,6 +244,22 @@ input[type="color"] {
   background: var(--surface);
   cursor: pointer;
 }
+#screenshot:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.screenshot-option {
+  cursor: pointer;
+}
+.screenshot-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--active);
+}
+#screenshot-status {
+  margin: 0 12px;
+  font-size: 12px;
+}
 .separator {
   height: 1px;
   margin: 12px;

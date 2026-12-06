@@ -79,6 +79,26 @@ export function createViewer(canvas) {
     backgrounds[night ? "night" : "day"] = color;
     notify();
   }
+  function captureScreenshot({ transparent = false } = {}) {
+    render();
+    const image = document.createElement("canvas");
+    image.width = canvas.width;
+    image.height = canvas.height;
+    const context = image.getContext("2d");
+    if (!context) throw new Error("PNG export is unavailable");
+    if (!transparent) {
+      context.fillStyle = backgrounds[night ? "night" : "day"];
+      context.fillRect(0, 0, image.width, image.height);
+    }
+    // Copy immediately after rendering: WebGL clears its drawing buffer between frames.
+    context.drawImage(canvas, 0, 0);
+    return new Promise((resolve, reject) => {
+      image.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error("PNG export failed"));
+      }, "image/png");
+    });
+  }
   function setAutoOrbit(enabled) {
     autoOrbit = enabled;
     notify();
@@ -157,6 +177,7 @@ export function createViewer(canvas) {
     view,
     start,
     setBackground,
+    captureScreenshot,
     toggleAutoOrbit,
     toggleMotion,
     reset,
